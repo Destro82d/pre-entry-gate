@@ -154,7 +154,7 @@
   "content": [
    {
     "type": "text",
-    "text": "{\n  \"error\": \"token_address is required\"\n}"
+    "text": "{\n  \"error\": \"token address is required \\u2014 paste a Solana address (base58, 32-44 characters).\"\n}"
    }
   ],
   "isError": true
@@ -169,7 +169,7 @@
   "content": [
    {
     "type": "text",
-    "text": "{\n  \"error\": \"CoinGecko API error 0: No captured demo data for this address and live mode is off. Start the MCP server with COINGECKO_API_KEY set for live checks, or use one of the demo tokens in app/fixtures/.\"\n}"
+    "text": "{\n  \"error\": \"No captured demo data for this address and live mode is off. Start the MCP server with COINGECKO_API_KEY set for live checks, or use one of the demo tokens in app/fixtures/.\"\n}"
    }
   ],
   "isError": true

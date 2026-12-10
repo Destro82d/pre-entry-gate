@@ -26,7 +26,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from .client import CoinGeckoError, LiveClient, FIXTURES_DIR, fixture_slug_for
+from .client import (CoinGeckoError, GateInputError, LiveClient, FIXTURES_DIR,
+                     fixture_slug_for)
 from .memo import run
 
 HELPER = str(Path.home() / "workspace/custom-connectors/custom.coingecko/bin/coingecko.py")
@@ -220,6 +221,10 @@ def main(argv=None):
     parser.add_argument("--limit", type=int, default=20)
     parser.add_argument("--out", default=None, help="write table to this file")
     args = parser.parse_args(argv)
+    if args.limit < 1:
+        parser.error("--limit must be at least 1")
+    if args.capture is not None and args.capture < 1:
+        parser.error("--capture must be at least 1")
     try:
         if args.capture:
             addresses = capture_cohort(args.capture)
@@ -234,15 +239,20 @@ def main(argv=None):
             addresses = trending_addresses(client, args.limit)
             rows = scan(addresses, fixtures=False)
             title = f"Batch gate scan — live trending pools ({len(addresses)} tokens)"
-    except CoinGeckoError as e:
+    except (CoinGeckoError, GateInputError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     text, counts = render(rows, title)
     if args.out:
         out = Path(args.out)
-        out.write_text(text)
-        out.with_suffix(".json").write_text(json.dumps(
-            {"title": title, "counts": counts, "rows": rows}, indent=2))
+        try:
+            out.write_text(text)
+            out.with_suffix(".json").write_text(json.dumps(
+                {"title": title, "counts": counts, "rows": rows}, indent=2))
+        except OSError as e:
+            print(f"error: could not write {out} ({e.strerror or e}) — "
+                  "check the path and try again.", file=sys.stderr)
+            return 1
         print(f"wrote {out} ({counts})")
     else:
         print(text)

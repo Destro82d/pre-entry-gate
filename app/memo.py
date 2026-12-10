@@ -16,7 +16,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from .chain import ChainError, FixtureChainClient, LiveChainClient
-from .client import CoinGeckoError, FixtureClient, LiveClient, fixture_slug_for
+from .client import (CoinGeckoError, FixtureClient, GateInputError, LiveClient,
+                     fixture_slug_for, validate_solana_address)
 from .fetch import fetch_token, fetch_wallet, fmt_pct, fmt_usd
 from .rubric import RUBRIC_TEXT, score
 
@@ -218,10 +219,16 @@ def render(facts, ctx, result, wallet_facts=None, mode="live"):
 
 
 def run(address, wallet=None, fixtures=False):
+    address = validate_solana_address(address)
+    if wallet:
+        wallet = validate_solana_address(wallet, label="wallet address")
     if fixtures:
         slug = fixture_slug_for(address)
         if slug is None:
-            raise CoinGeckoError(0, f"no fixtures captured for {address}")
+            raise GateInputError(
+                f"no captured demo data for {address} — fixture mode covers "
+                "only the demo tokens in app/fixtures/; run without --fixtures "
+                "and with COINGECKO_API_KEY set to check any Solana token live.")
         client = FixtureClient(slug)
         as_of = (datetime.fromisoformat(client.captured_at.replace("Z", "+00:00"))
                  if client.captured_at else datetime.now(timezone.utc))
@@ -280,13 +287,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         memo, sidecar = run(args.token_address, wallet=args.wallet, fixtures=args.fixtures)
-    except CoinGeckoError as e:
+    except (CoinGeckoError, GateInputError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 1
     if args.out:
         out = Path(args.out)
-        out.write_text(memo)
-        out.with_suffix(".facts.json").write_text(json.dumps(sidecar, indent=2))
+        try:
+            out.write_text(memo)
+            out.with_suffix(".facts.json").write_text(json.dumps(sidecar, indent=2))
+        except OSError as e:
+            print(f"error: could not write {out} ({e.strerror or e}) — "
+                  "check the path and try again.", file=sys.stderr)
+            return 1
         print(f"wrote {out} (verdict {sidecar['verdict']}, score {sidecar['score']}/100)")
     else:
         print(memo)

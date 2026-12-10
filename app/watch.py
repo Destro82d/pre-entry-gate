@@ -25,6 +25,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from .client import CoinGeckoError, GateInputError, validate_solana_address
 from .memo import run
 
 APP_DIR = Path(__file__).resolve().parent
@@ -58,6 +59,7 @@ def _top_risk(sidecar):
 
 
 def cmd_add(args):
+    args.address = validate_solana_address(args.address)
     tokens = _watchlist()
     if any(t["address"] == args.address for t in tokens):
         print(f"already watching {args.address}")
@@ -195,14 +197,28 @@ def main(argv=None):
         if name == "brief":
             p.add_argument("--out", default=None)
     args = parser.parse_args(argv)
+    if args.cmd in ("check", "brief") and args.wallet:
+        try:
+            args.wallet = validate_solana_address(args.wallet, label="wallet address")
+        except GateInputError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
     if args.cmd in ("check", "brief") and not args.fixtures \
             and not os.environ.get("COINGECKO_API_KEY"):
         # Judge-friendly default: no key -> captured-data mode, said out loud.
         print("No COINGECKO_API_KEY set — using captured fixture data "
               "(set the env var for live checks).", file=sys.stderr)
         args.fixtures = True
-    return {"add": cmd_add, "remove": cmd_remove, "list": cmd_list,
-            "check": cmd_check, "brief": cmd_brief}[args.cmd](args)
+    try:
+        return {"add": cmd_add, "remove": cmd_remove, "list": cmd_list,
+                "check": cmd_check, "brief": cmd_brief}[args.cmd](args)
+    except (GateInputError, CoinGeckoError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except OSError as e:
+        print(f"error: could not write watchlist state ({e.strerror or e}) — "
+              "check file permissions and try again.", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":

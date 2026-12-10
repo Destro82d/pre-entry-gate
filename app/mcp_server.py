@@ -23,7 +23,8 @@ import json
 import os
 import sys
 
-from .client import CoinGeckoError, fixture_slug_for
+from .client import (CoinGeckoError, GateInputError, fixture_slug_for,
+                     validate_solana_address)
 from .memo import run
 from .rubric import RUBRIC_TEXT
 
@@ -103,10 +104,12 @@ TOOLS = [
 
 
 def _tool_gate_check(args):
-    address = (args.get("token_address") or "").strip()
-    wallet = (args.get("wallet") or "").strip() or None
-    if not address:
-        return {"error": "token_address is required"}, True
+    try:
+        address = validate_solana_address(args.get("token_address"))
+        wallet = args.get("wallet")
+        wallet = validate_solana_address(wallet, label="wallet address") if wallet else None
+    except GateInputError as e:
+        return {"error": str(e)}, True
     if fixture_slug_for(address):
         memo, sidecar = run(address, wallet=wallet, fixtures=True)
     elif os.environ.get("COINGECKO_API_KEY"):
@@ -140,6 +143,9 @@ def _tool_gate_check(args):
 
 def _run_gate(address, wallet=None):
     """Run the gate in fixture or live mode; return sidecar or raise."""
+    address = validate_solana_address(address)
+    if wallet:
+        wallet = validate_solana_address(wallet, label="wallet address")
     if fixture_slug_for(address):
         _memo, sidecar = run(address, wallet=wallet, fixtures=True)
     elif os.environ.get("COINGECKO_API_KEY"):
@@ -172,12 +178,10 @@ def _tool_scan(args):
 
 
 def _tool_explain(args):
-    address = (args.get("token_address") or "").strip()
-    if not address:
-        return {"error": "token_address is required"}, True
     try:
+        address = validate_solana_address(args.get("token_address"))
         sidecar = _run_gate(address)
-    except CoinGeckoError as e:
+    except (CoinGeckoError, GateInputError) as e:
         return {"error": str(e)}, True
     return {
         "token": {"address": address, "name": sidecar.get("name"),
@@ -201,6 +205,8 @@ def _tool_explain(args):
 
 
 def _call_tool(name, args):
+    if not isinstance(args, dict):
+        args = {}
     if name == "gate_check":
         payload, is_error = _tool_gate_check(args or {})
         return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}],
@@ -220,9 +226,14 @@ def _call_tool(name, args):
 
 def handle(msg):
     """Return a response dict, or None for notifications."""
+    if not isinstance(msg, dict):
+        return {"jsonrpc": "2.0", "id": None,
+                "error": {"code": -32600, "message": "invalid request: expected a JSON-RPC object"}}
     method = msg.get("method", "")
     mid = msg.get("id")
     params = msg.get("params") or {}
+    if not isinstance(params, dict):
+        params = {}
     if mid is None:
         return None  # notification, e.g. notifications/initialized
     if method == "initialize":
@@ -238,8 +249,15 @@ def handle(msg):
     elif method == "tools/call":
         try:
             result = _call_tool(params.get("name", ""), params.get("arguments"))
-        except CoinGeckoError as e:
+        except (CoinGeckoError, GateInputError) as e:
             result = {"content": [{"type": "text", "text": f"gate error: {e}"}],
+                      "isError": True}
+        except Exception as e:  # keep the server alive; no traceback to clients
+            print(f"mcp error: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
+            result = {"content": [{"type": "text", "text":
+                                   "gate error: unexpected failure while running the "
+                                   "gate — try again, or check the address and the "
+                                   "server's COINGECKO_API_KEY setup."}],
                       "isError": True}
     else:
         return {"jsonrpc": "2.0", "id": mid,

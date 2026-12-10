@@ -126,6 +126,14 @@ The audit re-derives every figure from the raw fixture JSON with independent
 code and fails loudly on any mismatch — memo, score arithmetic, and verdict
 included.
 
+Edge cases fail cleanly too — invalid or Ethereum-style addresses, unknown
+tokens, no-pool tokens, and live mode without a key each produce one clear
+sentence (never a stack trace) across the CLI, web UI, and MCP tools:
+
+```bash
+python3 -m app.tools.test_hardening
+```
+
 ## How CoinGecko API is used
 
 CoinGecko is the core data source. All calls go to
@@ -201,7 +209,7 @@ app/
   RUBRIC.md     the rubric, published
   fixtures/     captured real API responses + manifests
   examples/     generated memos + .facts.json sidecars
-  tools/        fixture capture tool (dev only)
+  tools/        fixture capture + MCP transcript + hardening tests (dev only)
 ```
 
 ## Status

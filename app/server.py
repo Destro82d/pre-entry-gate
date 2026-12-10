@@ -17,7 +17,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from .client import CoinGeckoError, fixture_slug_for
+from .client import CoinGeckoError, GateInputError, fixture_slug_for, validate_solana_address
 from .fetch import fmt_pct, fmt_usd
 from .memo import run
 from .rubric import RUBRIC_TEXT
@@ -188,7 +188,21 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _fail(self, status, message, selected="", address="", wallet=""):
+        self._send(page(form_html(selected=selected, address=address,
+                                  wallet=wallet, error=message)), status)
+
     def do_GET(self):
+        try:
+            self._do_GET()
+        except (CoinGeckoError, GateInputError) as e:
+            self._fail(502, str(e))
+        except Exception as e:  # never leak a traceback to the browser
+            print(f"server error: {type(e).__name__}: {e}", flush=True)
+            self._fail(500, "Something went wrong running the gate — try again, "
+                            "or pick one of the demo tokens.")
+
+    def _do_GET(self):
         u = urlparse(self.path)
         if u.path == "/":
             self._send(page(form_html()))
@@ -198,17 +212,24 @@ class Handler(BaseHTTPRequestHandler):
                 self._send(page(form_html(error=f"Unknown demo token: {slug}")), 404)
                 return
             wallet = (parse_qs(u.query).get("wallet") or [""])[0].strip() or None
-            try:
-                _memo, sidecar = run(DEMO_ADDR[slug], wallet=wallet, fixtures=True)
-                self._send(page(form_html(selected=slug, address=DEMO_ADDR[slug], wallet=wallet or "") + result_html(sidecar)))
-            except CoinGeckoError as e:
-                self._send(page(form_html(selected=slug, error=str(e))), 502)
+            if wallet:
+                try:
+                    wallet = validate_solana_address(wallet, label="wallet address")
+                except GateInputError as e:
+                    self._fail(400, str(e), selected=slug)
+                    return
+            _memo, sidecar = run(DEMO_ADDR[slug], wallet=wallet, fixtures=True)
+            self._send(page(form_html(selected=slug, address=DEMO_ADDR[slug], wallet=wallet or "") + result_html(sidecar)))
         elif u.path == "/api/demo":
             slug = (parse_qs(u.query).get("slug") or [""])[0]
             if slug not in DEMO_ADDR:
                 self._send(json.dumps({"error": "unknown slug"}), 404, "application/json")
                 return
-            _memo, sidecar = run(DEMO_ADDR[slug], fixtures=True)
+            try:
+                _memo, sidecar = run(DEMO_ADDR[slug], fixtures=True)
+            except (CoinGeckoError, GateInputError) as e:
+                self._send(json.dumps({"error": str(e)}), 502, "application/json")
+                return
             self._send(json.dumps(sidecar, indent=2), 200, "application/json")
         else:
             self._send(page(form_html(error="Not found.")), 404)
@@ -217,11 +238,25 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path != "/gate":
             self._send(page(form_html(error="Not found.")), 404)
             return
-        length = int(self.headers.get("Content-Length") or 0)
+        try:
+            length = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            length = 0
+        length = max(0, min(length, 65536))
         form = parse_qs(self.rfile.read(length).decode("utf-8", "replace"))
         demo = (form.get("demo") or [""])[0].strip()
         address = (form.get("address") or [""])[0].strip()
         wallet = (form.get("wallet") or [""])[0].strip() or None
+        # Validate user input first so bad addresses get a precise,
+        # one-sentence explanation instead of a misleading demo-data error.
+        try:
+            if address and not (demo and demo in DEMO_ADDR):
+                address = validate_solana_address(address)
+            if wallet:
+                wallet = validate_solana_address(wallet, label="wallet address")
+        except GateInputError as e:
+            self._fail(400, str(e), selected=demo, address=address, wallet=wallet or "")
+            return
         try:
             if demo and demo in DEMO_ADDR:
                 _memo, sidecar = run(DEMO_ADDR[demo], wallet=wallet, fixtures=True)
@@ -233,15 +268,23 @@ class Handler(BaseHTTPRequestHandler):
                 _memo, sidecar = run(address, wallet=wallet, fixtures=False)
                 selected = ""
             elif address:
-                self._send(page(form_html(address=address, wallet=wallet or "",
-                    error="That address has no captured demo data and live mode is off. "
-                          "Pick a demo token, or start the server with COINGECKO_API_KEY set to check any token live.")))
+                self._fail(400, "That address is a valid Solana address, but it has no "
+                                "captured demo data and live mode is off — pick a demo "
+                                "token, or start the server with COINGECKO_API_KEY set "
+                                "to check any token live.",
+                           address=address, wallet=wallet or "")
                 return
             else:
-                self._send(page(form_html(error="Pick a demo token or paste a token address.")))
+                self._fail(400, "Pick a demo token or paste a Solana token address.")
                 return
-        except CoinGeckoError as e:
-            self._send(page(form_html(selected=demo, address=address, wallet=wallet or "", error=str(e))), 502)
+        except (CoinGeckoError, GateInputError) as e:
+            self._fail(502, str(e), selected=demo, address=address, wallet=wallet or "")
+            return
+        except Exception as e:  # never leak a traceback to the browser
+            print(f"server error: {type(e).__name__}: {e}", flush=True)
+            self._fail(500, "Something went wrong running the gate — try again, "
+                            "or pick one of the demo tokens.",
+                       selected=demo, address=address, wallet=wallet or "")
             return
         self._send(page(form_html(selected=selected, address=sidecar["token_address"], wallet=wallet or "")
                         + result_html(sidecar)))

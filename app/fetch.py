@@ -62,11 +62,16 @@ def _attrs(body):
 def pick_base_pool(pools_body, address):
     """Largest-reserve pool where the token is the base token."""
     best = None
-    for pool in (pools_body or {}).get("data", []):
-        bt = pool.get("relationships", {}).get("base_token", {}).get("data", {}).get("id", "")
+    for pool in (pools_body or {}).get("data", []) or []:
+        if not isinstance(pool, dict):
+            continue
+        rel = pool.get("relationships") if isinstance(pool.get("relationships"), dict) else {}
+        base = rel.get("base_token") if isinstance(rel.get("base_token"), dict) else {}
+        data = base.get("data") if isinstance(base.get("data"), dict) else {}
+        bt = data.get("id") or ""
         if not bt.endswith(address):
             continue
-        reserve = _f(pool["attributes"].get("reserve_in_usd")) or 0.0
+        reserve = _f((pool.get("attributes") or {}).get("reserve_in_usd")) or 0.0
         if best is None or reserve > best[0]:
             best = (reserve, pool)
     return best[1] if best else None
@@ -281,7 +286,17 @@ def fetch_token(client, address, as_of=None, chain_client=None):
 
     pool = pick_base_pool(pools_body, address)
     ctx["pool"] = pool
-    pool_attrs = pool["attributes"] if pool else {}
+    pool_attrs = (pool.get("attributes") or {}) if pool else {}
+    if pool is None and pools_body is not None:
+        ctx["errors"].append(
+            "pools: no Solana pool found with this token as the base token — "
+            "liquidity, pool-age and exit checks cannot run (the token may be "
+            "unlisted, brand-new, or not a tradable mint)")
+    if price_body is None and info_body is None and token_body is None:
+        ctx["errors"].append(
+            "token: CoinGecko returned no data for this address on Solana — "
+            "check it is a Solana mint address (not a wallet or pool address) "
+            "and that the token is indexed")
     pool_name = pool_attrs.get("name")
     facts.append(Fact("base_pool", "Main pool (token as base)", pool_name,
                       pool_name or "not reported",
@@ -302,8 +317,11 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     created_raw = pool_attrs.get("pool_created_at")
     age_days = None
     if created_raw:
-        created = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
-        age_days = (as_of - created).total_seconds() / 86400.0
+        try:
+            created = datetime.fromisoformat(str(created_raw).replace("Z", "+00:00"))
+            age_days = (as_of - created).total_seconds() / 86400.0
+        except ValueError:
+            age_days = None
     if age_days is None:
         age_display = "not reported"
     elif age_days < 1:
@@ -326,7 +344,8 @@ def fetch_token(client, address, as_of=None, chain_client=None):
                           f"{info_ep} → data.attributes.{key} ('no' = renounced)"))
 
     holders_info = info.get("holders") or {}
-    hcount = holders_info.get("count")
+    _hc = _f(holders_info.get("count"))
+    hcount = int(_hc) if _hc is not None else None
     facts.append(Fact("holder_count", "Holder count", hcount,
                       "not reported" if hcount is None else f"{hcount:,}",
                       f"{info_ep} → data.attributes.holders.count"))
@@ -335,7 +354,8 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     facts.append(Fact("top10_share_pct", "Top-10 holder share", top10, fmt_pct(top10),
                       f"{info_ep} → data.attributes.holders.distribution_percentage.top_10"))
 
-    holders_list = _attrs(holders_body).get("holders") or []
+    holders_list = [h for h in (_attrs(holders_body).get("holders") or [])
+                    if isinstance(h, dict)]
     non_lp = [h for h in holders_list if (h.get("label") or "").upper() != "LP"]
     largest_non_lp = _f(non_lp[0].get("percentage")) if non_lp else None
     facts.append(Fact("largest_non_lp_holder_pct", "Largest non-LP holder share", largest_non_lp,
@@ -367,12 +387,17 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     vol_trend_ratio = None
     if ohlcv_rows:
         ranges = []
+        vols = []
         for row in ohlcv_rows:
-            _ts, _o, high, low, close, _v = row
-            if close:
+            if not isinstance(row, (list, tuple)) or len(row) < 6:
+                continue
+            high, low, close = _f(row[2]), _f(row[3]), _f(row[4])
+            if close and high is not None and low is not None:
                 ranges.append((high - low) / close * 100.0)
+            vol = _f(row[5])
+            if vol is not None:
+                vols.append(vol)
         max_range_pct = max(ranges) if ranges else None
-        vols = [r[5] for r in ohlcv_rows]
         if len(vols) >= 4:
             recent = sum(vols[:3]) / 3.0
             prior = sum(vols[3:]) / len(vols[3:])
@@ -423,11 +448,16 @@ def fetch_token(client, address, as_of=None, chain_client=None):
               "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
               "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
     best_by_base = {}
-    for p in (mega_body or {}).get("data", []):
-        a = p.get("attributes", {})
+    for p in (mega_body or {}).get("data", []) or []:
+        if not isinstance(p, dict):
+            continue
+        a = p.get("attributes") or {}
         created_raw = a.get("pool_created_at")
         if created_raw:
-            created = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+            try:
+                created = datetime.fromisoformat(str(created_raw).replace("Z", "+00:00"))
+            except ValueError:
+                continue
             if (as_of - created).total_seconds() < 7 * 86400:
                 continue
         base_id = (((p.get("relationships") or {}).get("base_token") or {})
@@ -504,7 +534,7 @@ def fetch_wallet(client, wallet_address, token_address=None, token_price_usd=Non
                           f"{bal_ep}?networks={NETWORK} → data.attributes.total_holdings"))
         if token_address:
             for entry in bal.get("balances") or []:
-                if entry.get("address") == token_address:
+                if isinstance(entry, dict) and entry.get("address") == token_address:
                     token_entry = entry
                     break
     except Exception as e:
@@ -522,7 +552,7 @@ def fetch_wallet(client, wallet_address, token_address=None, token_price_usd=Non
                           f"{pnl_ep}?networks={NETWORK} → data.attributes.total_unrealized_pnl_usd"))
         if token_address:
             for entry in pnl.get("token_stats") or []:
-                if entry.get("address") == token_address:
+                if isinstance(entry, dict) and entry.get("address") == token_address:
                     token_stats = entry
                     break
     except Exception as e:

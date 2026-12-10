@@ -22,9 +22,58 @@ FIXTURES_DIR = APP_DIR / "fixtures"
 
 class CoinGeckoError(Exception):
     def __init__(self, status, body):
-        super().__init__(f"CoinGecko API error {status}: {body[:300]}")
+        # Status 0 marks a local, user-facing problem (no key, missing
+        # fixture) — its message stands alone without an API-error prefix.
+        super().__init__(body[:300] if status == 0
+                         else f"CoinGecko API error {status}: {body[:300]}")
         self.status = status
         self.body = body
+
+
+class GateInputError(ValueError):
+    """Bad user input (e.g. a malformed address). Message is user-facing."""
+
+
+_BASE58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+def _base58_decode(text):
+    n = 0
+    for ch in text:
+        idx = _BASE58_ALPHABET.find(ch)
+        if idx < 0:
+            return None
+        n = n * 58 + idx
+    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
+    pad = len(text) - len(text.lstrip("1"))
+    return b"\x00" * pad + raw
+
+
+def validate_solana_address(address, label="token address"):
+    """Return the stripped address, or raise GateInputError with a clean,
+    one-sentence explanation. A Solana address is base58 decoding to
+    exactly 32 bytes (32-44 characters)."""
+    if address is not None and not isinstance(address, str):
+        raise GateInputError(
+            f"invalid Solana {label} — expected a base58 address string "
+            "(32-44 characters).")
+    addr = (address or "").strip()
+    if not addr:
+        raise GateInputError(
+            f"{label} is required — paste a Solana address "
+            "(base58, 32-44 characters).")
+    if addr[:2].lower() == "0x":
+        raise GateInputError(
+            f"that {label} looks like an Ethereum (0x…) address — this gate "
+            "checks Solana tokens; paste a Solana mint address "
+            "(base58, 32-44 characters).")
+    decoded = _base58_decode(addr) if 32 <= len(addr) <= 44 else None
+    if decoded is None or len(decoded) != 32:
+        shown = addr if len(addr) <= 48 else addr[:48] + "…"
+        raise GateInputError(
+            f"invalid Solana {label} '{shown}' — expected a base58 address "
+            "(32-44 characters); check for typos, spaces, or a truncated paste.")
+    return addr
 
 
 class LiveClient:
@@ -33,7 +82,9 @@ class LiveClient:
     def __init__(self, api_key=None):
         self.api_key = api_key or os.environ.get("COINGECKO_API_KEY", "")
         if not self.api_key:
-            raise CoinGeckoError(0, "COINGECKO_API_KEY is not set; use --fixtures for offline mode")
+            raise CoinGeckoError(
+                0, "live mode needs a CoinGecko API key — set COINGECKO_API_KEY "
+                   "in the environment, or run with --fixtures for offline demo data.")
 
     def get(self, path, params=None):
         url = f"{BASE_URL}/{path.lstrip('/')}"
@@ -47,6 +98,10 @@ class LiveClient:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             raise CoinGeckoError(e.code, e.read().decode("utf-8", "replace"))
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
+            raise CoinGeckoError(
+                0, f"could not reach the CoinGecko API ({type(e).__name__}) — "
+                   "check the network connection and try again.")
 
 
 class FixtureClient:

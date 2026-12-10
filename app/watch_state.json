@@ -2,26 +2,26 @@
   "So11111111111111111111111111111111111111112": {
     "verdict": "PASS",
     "score": 92,
-    "checked_at": "2026-12-10T06:23:48.162073+00:00"
+    "checked_at": "2026-12-10T06:48:41.557826+00:00"
   },
   "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump": {
     "verdict": "CAUTION",
     "score": 60,
-    "checked_at": "2026-12-10T06:23:48.170301+00:00"
+    "checked_at": "2026-12-10T06:48:41.566208+00:00"
   },
   "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": {
     "verdict": "PASS",
     "score": 89,
-    "checked_at": "2026-12-10T06:23:48.174198+00:00"
+    "checked_at": "2026-12-10T06:48:41.570528+00:00"
   },
   "BoJ2Lp8deYSAy7FWCePwiaSduMjYeJsyN6t4aqZWpump": {
     "verdict": "FAIL",
     "score": 21,
-    "checked_at": "2026-12-10T06:23:48.177441+00:00"
+    "checked_at": "2026-12-10T06:48:41.574221+00:00"
   },
   "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": {
     "verdict": "FAIL",
     "score": 58,
-    "checked_at": "2026-12-10T06:23:48.180371+00:00"
+    "checked_at": "2026-12-10T06:48:41.577232+00:00"
   }
 }

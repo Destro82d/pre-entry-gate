@@ -5,18 +5,14 @@ Watched 5 tokens: 1 CAUTION · 2 FAIL · 2 PASS
 | Token | Score | Verdict | Top risk | Exposure |
 |---|---|---|---|---|
 | Wrapped SOL (SOL) | 92/100 | PASS | Top-10 holders control 59.5% of supply (per CoinGecko (includes LP wallets where labeled)). | — |
-| Funny Money (FUNNY) | 60/100 | CAUTION | Liquidity under $50k — slippage and exit risk are high. | $21,045.37 |
+| Funny Money (FUNNY) | 60/100 | CAUTION | Liquidity under $50k — slippage and exit risk are high. | — |
 | STONK (STONK) | 89/100 | PASS | Widest daily range 54.5% — violent intraday swings. | — |
 | Weird Cat (WEIRDCAT) | 21/100 | FAIL | Liquidity $2,279 is under the $2,500 floor — no safe exit. | — |
 | Anthropic - Backpack Securities (ANT) | 58/100 | FAIL | Token-2022 permanent delegate 2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a can move or burn any holder's tokens without consent (chain-verified). | — |
 
 ## Changes since last check
 
-- Wrapped SOL (SOL): first check — PASS 92/100
-- Funny Money (FUNNY): first check — CAUTION 60/100
-- STONK (STONK): first check — PASS 89/100
-- Weird Cat (WEIRDCAT): first check — FAIL 21/100
-- Anthropic - Backpack Securities (ANT): first check — FAIL 58/100
+- No verdict changes.
 
 ## Act on these
 

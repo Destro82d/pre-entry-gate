@@ -1,0 +1,392 @@
+{
+  "token_address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+  "name": "Funny Money",
+  "symbol": "FUNNY",
+  "mode": "fixtures (funny, captured 2026-12-10T06:03:04.858579+00:00)",
+  "as_of": "2026-12-10T06:03:04.858579+00:00",
+  "verdict": "CAUTION",
+  "verdict_line": "Enter only with eyes open on the named risks.",
+  "score": 60,
+  "hard_fails": [],
+  "caps": [],
+  "chain": {
+    "status": "ok",
+    "holders_method": "getProgramAccounts",
+    "disagreements": []
+  },
+  "risks": [
+    "Liquidity under $50k \u2014 slippage and exit risk are high.",
+    "Widest daily range 151.8% \u2014 violent intraday swings."
+  ],
+  "what_would_change": "The weakest components are Liquidity depth (8/25), Pool age (4/10). Material improvement there \u2014 verified on fresh fetched data, not promises \u2014 is what moves this verdict up.",
+  "components": [
+    {
+      "name": "Liquidity depth",
+      "points": 8,
+      "max": 25
+    },
+    {
+      "name": "Holder concentration",
+      "points": 16,
+      "max": 20
+    },
+    {
+      "name": "Authority safety",
+      "points": 20,
+      "max": 20
+    },
+    {
+      "name": "GT Score",
+      "points": 7,
+      "max": 15
+    },
+    {
+      "name": "Pool age",
+      "points": 4,
+      "max": 10
+    },
+    {
+      "name": "Volume & volatility",
+      "points": 5,
+      "max": 10
+    }
+  ],
+  "facts": [
+    {
+      "key": "price_usd",
+      "label": "Price (USD)",
+      "raw": 0.0003923985275387119,
+      "display": "$0.0003924",
+      "source": "onchain/simple/networks/solana/token_price/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump \u2192 data.attributes.token_prices[GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump]"
+    },
+    {
+      "key": "market_cap_usd",
+      "label": "Market cap",
+      "raw": 378761.042692669,
+      "display": "$378,761.04",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump \u2192 data.attributes.market_cap_usd"
+    },
+    {
+      "key": "fdv_usd",
+      "label": "Fully diluted valuation",
+      "raw": 378761.042692669,
+      "display": "$378,761.04",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump \u2192 data.attributes.fdv_usd"
+    },
+    {
+      "key": "base_pool",
+      "label": "Main pool (token as base)",
+      "raw": "FUNNY / SOL",
+      "display": "FUNNY / SOL",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/pools \u2192 largest data[].attributes.reserve_in_usd with base_token = token"
+    },
+    {
+      "key": "liquidity_usd",
+      "label": "Pool liquidity (reserve)",
+      "raw": 40749.4635,
+      "display": "$40,749.46",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/pools \u2192 data[].attributes.reserve_in_usd (main pool)"
+    },
+    {
+      "key": "volume_h24_usd",
+      "label": "Pool volume, 24h",
+      "raw": 46362.88251229,
+      "display": "$46,362.88",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/pools \u2192 data[].attributes.volume_usd.h24 (main pool)"
+    },
+    {
+      "key": "price_change_h24_pct",
+      "label": "Price change, 24h",
+      "raw": 9.31,
+      "display": "9.31%",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/pools \u2192 data[].attributes.price_change_percentage.h24 (main pool)"
+    },
+    {
+      "key": "pool_age_days",
+      "label": "Main pool age",
+      "raw": 8.640808548368055,
+      "display": "8.6 days",
+      "source": "derived: as-of time minus onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/pools \u2192 data[].attributes.pool_created_at (2026-12-01T14:40:19Z)"
+    },
+    {
+      "key": "gt_score",
+      "label": "GT Score",
+      "raw": 58.23376623376624,
+      "display": "58.23",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.gt_score"
+    },
+    {
+      "key": "gt_verified",
+      "label": "GT verified",
+      "raw": true,
+      "display": "True",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.gt_verified"
+    },
+    {
+      "key": "mint_authority",
+      "label": "Mint authority",
+      "raw": "no",
+      "display": "no",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.mint_authority ('no' = renounced)"
+    },
+    {
+      "key": "freeze_authority",
+      "label": "Freeze authority",
+      "raw": "no",
+      "display": "no",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.freeze_authority ('no' = renounced)"
+    },
+    {
+      "key": "holder_count",
+      "label": "Holder count",
+      "raw": 442,
+      "display": "442",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.holders.count"
+    },
+    {
+      "key": "top10_share_pct",
+      "label": "Top-10 holder share",
+      "raw": 34.8997,
+      "display": "34.90%",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.holders.distribution_percentage.top_10"
+    },
+    {
+      "key": "largest_non_lp_holder_pct",
+      "label": "Largest non-LP holder share",
+      "raw": 5.641,
+      "display": "5.64%",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/top_holders \u2192 data.attributes.holders[0].percentage excluding label 'LP' (10 holders returned)"
+    },
+    {
+      "key": "lp_holder_share_pct",
+      "label": "LP-labeled holder share (in top list)",
+      "raw": 5.7673,
+      "display": "5.77%",
+      "source": "derived: sum of onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/top_holders \u2192 holders[].percentage where label = 'LP'"
+    },
+    {
+      "key": "developer_holding_pct",
+      "label": "Developer holding share",
+      "raw": 0.0,
+      "display": "0.00%",
+      "source": "onchain/networks/solana/tokens/GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump/info \u2192 data.attributes.developer_holding_percentage"
+    },
+    {
+      "key": "ohlcv_days",
+      "label": "Daily candles available",
+      "raw": 10,
+      "display": "10 days",
+      "source": "onchain/networks/solana/pools/DNbigxWkHfPoV3e2VXgdAFD1vNHu1tkhNB7qBxYAUFgc/ohlcv/day \u2192 data.attributes.ohlcv_list length"
+    },
+    {
+      "key": "max_daily_range_pct",
+      "label": "Widest daily range (window)",
+      "raw": 151.78833228813465,
+      "display": "151.79%",
+      "source": "derived: max (high-low)/close across ohlcv_list rows"
+    },
+    {
+      "key": "volume_trend_ratio",
+      "label": "Volume trend (recent 3d vs prior avg)",
+      "raw": 0.6582254045915629,
+      "display": "0.66x",
+      "source": "derived: mean volume of newest 3 ohlcv_list rows / mean of the rest"
+    },
+    {
+      "key": "volume_to_liquidity",
+      "label": "24h volume / liquidity",
+      "raw": 1.1377544274243023,
+      "display": "1.14x",
+      "source": "derived: volume_h24_usd / liquidity_usd (both from main pool)"
+    },
+    {
+      "key": "exit_impact_100_pct",
+      "label": "Estimated exit impact, $100",
+      "raw": 0.4884068871866905,
+      "display": "0.49%",
+      "source": "derived: constant-product model impact = X/(reserve/2 + X) on main-pool reserve_in_usd (estimate, not a live quote)"
+    },
+    {
+      "key": "exit_impact_500_pct",
+      "label": "Estimated exit impact, $500",
+      "raw": 2.395240360394092,
+      "display": "2.40%",
+      "source": "derived: constant-product model impact = X/(reserve/2 + X) on main-pool reserve_in_usd (estimate, not a live quote)"
+    },
+    {
+      "key": "exit_impact_1000_pct",
+      "label": "Estimated exit impact, $1,000",
+      "raw": 4.678421285918595,
+      "display": "4.68%",
+      "source": "derived: constant-product model impact = X/(reserve/2 + X) on main-pool reserve_in_usd (estimate, not a live quote)"
+    },
+    {
+      "key": "max_safe_exit_usd",
+      "label": "Max exit at \u22642% impact (model)",
+      "raw": 415.81085204081637,
+      "display": "$415.81",
+      "source": "derived: constant-product model, X = 0.02/0.98 \u00d7 reserve/2 on main-pool reserve_in_usd (estimate, not a live quote)"
+    },
+    {
+      "key": "chain_check_status",
+      "label": "Chain verification status",
+      "raw": "ok",
+      "display": "ok",
+      "source": "Solana RPC getAccountInfo + holder calls"
+    },
+    {
+      "key": "chain_program",
+      "label": "Token program (on-chain)",
+      "raw": "Token-2022",
+      "display": "Token-2022",
+      "source": "Solana RPC getAccountInfo \u2192 result.value.owner (TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb)"
+    },
+    {
+      "key": "chain_mint_authority",
+      "label": "Mint authority (on-chain)",
+      "raw": "renounced",
+      "display": "renounced (null on-chain)",
+      "source": "Solana RPC getAccountInfo \u2192 result.value.data.parsed.info.mintAuthority"
+    },
+    {
+      "key": "chain_freeze_authority",
+      "label": "Freeze authority (on-chain)",
+      "raw": "renounced",
+      "display": "renounced (null on-chain)",
+      "source": "Solana RPC getAccountInfo \u2192 result.value.data.parsed.info.freezeAuthority"
+    },
+    {
+      "key": "chain_decimals",
+      "label": "Decimals (on-chain)",
+      "raw": 6,
+      "display": "6",
+      "source": "Solana RPC getAccountInfo \u2192 result.value.data.parsed.info.decimals"
+    },
+    {
+      "key": "chain_supply_ui",
+      "label": "Supply (on-chain, UI units)",
+      "raw": 965245830.733405,
+      "display": "9.652e+08",
+      "source": "derived: Solana RPC getAccountInfo \u2192 info.supply / 10^decimals"
+    },
+    {
+      "key": "chain_extensions",
+      "label": "Token-2022 extensions",
+      "raw": [
+        "metadataPointer",
+        "tokenMetadata"
+      ],
+      "display": "metadataPointer, tokenMetadata",
+      "source": "Solana RPC getAccountInfo \u2192 result.value.data.parsed.info.extensions[].extension"
+    },
+    {
+      "key": "chain_permanent_delegate",
+      "label": "Permanent delegate (Token-2022)",
+      "raw": "none",
+      "display": "none",
+      "source": "Solana RPC getAccountInfo \u2192 info.extensions[permanentDelegate].state.delegate"
+    },
+    {
+      "key": "chain_transfer_hook",
+      "label": "Transfer hook (Token-2022)",
+      "raw": "absent",
+      "display": "no transfer hook extension",
+      "source": "Solana RPC getAccountInfo \u2192 info.extensions[transferHook].state.programId"
+    },
+    {
+      "key": "chain_transfer_fee_bps",
+      "label": "Transfer fee (Token-2022)",
+      "raw": null,
+      "display": "no transfer fee extension",
+      "source": "Solana RPC getAccountInfo \u2192 info.extensions[transferFeeConfig].state.newerTransferFee.transferFeeBasisPoints"
+    },
+    {
+      "key": "chain_default_account_state",
+      "label": "Default account state (Token-2022)",
+      "raw": "absent",
+      "display": "no default-state extension",
+      "source": "Solana RPC getAccountInfo \u2192 info.extensions[defaultAccountState].state.accountState"
+    },
+    {
+      "key": "chain_pausable",
+      "label": "Pausable (Token-2022)",
+      "raw": false,
+      "display": "no",
+      "source": "Solana RPC getAccountInfo \u2192 info.extensions[pausableConfig]"
+    },
+    {
+      "key": "chain_largest_holder_pct",
+      "label": "Largest holder share (on-chain)",
+      "raw": 5.559485333942075,
+      "display": "5.56%",
+      "source": "Solana RPC getProgramAccounts (mint memcmp, amount slice) \u2192 account amounts / mint supply"
+    },
+    {
+      "key": "chain_top10_holder_pct",
+      "label": "Top-10 holder share (on-chain)",
+      "raw": 34.101865762618026,
+      "display": "34.10%",
+      "source": "Solana RPC getProgramAccounts (mint memcmp, amount slice) \u2192 account amounts / mint supply"
+    },
+    {
+      "key": "chain_holder_accounts",
+      "label": "Nonzero token accounts (on-chain)",
+      "raw": 471,
+      "display": "471",
+      "source": "Solana RPC getProgramAccounts (mint memcmp, amount slice) \u2192 account amounts / mint supply"
+    },
+    {
+      "key": "chain_holders_method",
+      "label": "Chain holder method",
+      "raw": "getProgramAccounts",
+      "display": "getProgramAccounts",
+      "source": "Solana RPC getProgramAccounts"
+    }
+  ],
+  "wallet_facts": [],
+  "comparables": [
+    {
+      "name": "cbBTC / USDC",
+      "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+      "base_token": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "reserve_in_usd": 2898780.3652,
+      "volume_h24_usd": 15282000.0382003,
+      "price_change_h24_pct": 2.02
+    },
+    {
+      "name": "WETH / SOL",
+      "address": "HktfL7iwGKT5QHjywQkcDnZXScoh811k7akrMZJkCcEF",
+      "base_token": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "reserve_in_usd": 3643604.522,
+      "volume_h24_usd": 13874203.142406,
+      "price_change_h24_pct": 3.99
+    },
+    {
+      "name": "MU / USDC",
+      "address": "13MEx6gjRadJNUdmToaGSzgeWHLH7FzScUQS9Mc5nYF5",
+      "base_token": "MUxEsUKSMACyw5fZf68wxf5FLnZVhtU9CwH8uNNGay1",
+      "reserve_in_usd": 3453534.7779,
+      "volume_h24_usd": 11137885.6648659,
+      "price_change_h24_pct": 11.16
+    },
+    {
+      "name": "SKHY / USDC",
+      "address": "DPAU7wDyMXDgNAfzQYMfyNqmTjzcoRsSPA2LeGH71hgi",
+      "base_token": "SKHYhSjuRWHgikq8eRKbtBbpABgJSkd7ytQV14i9EQ3",
+      "reserve_in_usd": 2005524.4336,
+      "volume_h24_usd": 11018569.8723354,
+      "price_change_h24_pct": 3.85
+    },
+    {
+      "name": "WBTC / SOL",
+      "address": "B5EwJVDuAauzUEEdwvbuXzbFFgEYnUqqS37TUM1c4PQA",
+      "base_token": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "reserve_in_usd": 1271151.6418,
+      "volume_h24_usd": 9625480.53876259,
+      "price_change_h24_pct": 1.96
+    }
+  ],
+  "errors": [
+    "chain: getTokenLargestAccounts: getTokenLargestAccounts: capture recorded status error (getTokenLargestAccounts: unavailable after 3 attempts (HTTPError: HTTP Error 429: Too Many Requests))"
+  ]
+}

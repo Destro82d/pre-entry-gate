@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "ea08e2e0-b483-405d-9200-c61e57f2e020",
+    "type": "simple_token_price",
+    "attributes": {
+      "token_prices": {
+        "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "0.0160911974900090962894704940033502279803322097336948703571317124"
+      },
+      "market_cap_usd": {
+        "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "15990869.986581897"
+      },
+      "h24_volume_usd": {
+        "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "848694.346891201"
+      }
+    }
+  }
+}

@@ -1,0 +1,234 @@
+# MCP transcript — pre-entry-gate server (fixture mode, 2026-12-10)
+
+Transport: newline-delimited JSON-RPC 2.0 over stdio. Server: python3 -m app.mcp_server
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "test-client",
+      "version": "0.1"
+    }
+  }
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {}
+    },
+    "serverInfo": {
+      "name": "pre-entry-gate",
+      "version": "1.0.0"
+    }
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "method": "notifications/initialized"
+}
+```
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list"
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "tools": [
+      {
+        "name": "gate_check",
+        "description": "Run the prevention-first pre-entry gate on a Solana token. Returns a PASS / CAUTION / FAIL verdict with a 0-100 score, the score breakdown, an evidence table where every figure names its CoinGecko source field, named risks, hard-FAIL triggers, screened comparables, and what would change the verdict. Call this BEFORE entering any position in the token. Missing data scores 0 and is named as a risk; no figure is ever invented.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "token_address": {
+              "type": "string",
+              "description": "Solana token (mint) address to check."
+            },
+            "wallet": {
+              "type": "string",
+              "description": "Optional Solana wallet address for read-only holdings/PnL context."
+            }
+          },
+          "required": [
+            "token_address"
+          ]
+        }
+      },
+      {
+        "name": "rubric",
+        "description": "Return the published 100-point scoring rubric and hard-FAIL rules the gate applies, so an agent can reason about a verdict before or after calling gate_check.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ]
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "rubric",
+    "arguments": {}
+  }
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Scoring (100 points, published in RUBRIC.md):\n- Liquidity depth (25): main-pool reserve >= $1M = 25, >= $250k = 20, >= $50k = 14, >= $10k = 8, >= $2.5k = 3.\n- Holder concentration (20): largest non-LP holder <= 5% = 20, <= 10% = 16, <= 20% = 10, <= 35% = 5. Missing data = 0.\n- Authority safety (20): mint and freeze both renounced = 20, one active = 8, both active = 0. Authorities are chain-verified via Solana RPC getAccountInfo; the CoinGecko index is used only when the chain check is unavailable, and any disagreement is named with the chain winning.\n- GT Score (15): >= 80 = 15, >= 60 = 11, >= 40 = 7, >= 20 = 3.\n- Pool age (10): >= 180d = 10, >= 90d = 8, >= 30d = 6, >= 7d = 4, >= 1d = 2.\n- Volume & volatility (10): 24h volume/liquidity >= 1x = 5, >= 0.3x = 4, >= 0.1x = 3, >= 0.02x = 1; widest daily range <= 10% = 5, <= 25% = 3, <= 50% = 1.\nVerdict: >= 70 PASS, 45-69 CAUTION, < 45 FAIL.\nHard FAIL (overrides score): liquidity < $2,500; mint authority active + liquidity < $50k; largest non-LP holder > 50% (or, with no labeled holder data, largest on-chain account > 50%); pool < 1 day old + liquidity < $10k; GT Score < 20 + liquidity < $10k; Token-2022 permanent delegate set or transfer-hook program set (chain-verified); Token-2022 default account state frozen (chain-verified).\nVerdict caps: estimated $500 exit impact > 15% (constant-product model on pool reserves \u2014 an estimate, not a live quote) caps the verdict at CAUTION; a Token-2022 transfer fee >= 10% also caps at CAUTION.\nMissing data scores 0 and is named as a risk \u2014 the gate never guesses a number."
+      }
+    ],
+    "isError": false
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tools/call",
+  "params": {
+    "name": "gate_check",
+    "arguments": {
+      "token_address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump"
+    }
+  }
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"verdict\": \"CAUTION\",\n  \"score\": 60,\n  \"verdict_line\": \"Enter only with eyes open on the named risks.\",\n  \"token\": {\n    \"address\": \"GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump\",\n    \"name\": \"Funny Money\",\n    \"symbol\": \"FUNNY\"\n  },\n  \"components\": [\n    {\n      \"name\": \"Liquidity depth\",\n      \"points\": 8,\n      \"max\": 25\n    },\n    {\n      \"name\": \"Holder concentration\",\n      \"points\": 16,\n      \"max\": 20\n    },\n    {\n      \"name\": \"Authority safety\",\n      \"points\": 20,\n      \"max\": 20\n    },\n    {\n      \"name\": \"GT Score\",\n      \"points\": 7,\n      \"max\": 15\n    },\n    {\n      \"name\": \"Pool age\",\n      \"points\": 4,\n      \"max\": 10\n    },\n    {\n      \"name\": \"Volume & volatility\",\n      \"points\": 5,\n      \"max\": 10\n    }\n  ],\n  \"hard_fails\": [],\n  \"risks\": [\n    \"Liquidity under $50k \\u2014 slippage and exit risk are high.\",\n    \"Widest daily range 151.8% \\u2014 violent intraday swings.\"\n  ],\n  \"what_would_change\": \"The weakest components are Liquidity depth (8/25), Pool age (4/10). Material improvement there \\u2014 verified on fresh fetched data, not promises \\u2014 is what moves this verdict up.\",\n  \"evidence\": \"[27 source-tagged facts \\u2014 full payload in the live response]\",\n  \"memo_markdown\": \"[full memo \\u2014 see app/examples/]\"\n}"
+      }
+    ],
+    "isError": false
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tools/call",
+  "params": {
+    "name": "gate_check",
+    "arguments": {
+      "token_address": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe"
+    }
+  }
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"verdict\": \"FAIL\",\n  \"score\": 58,\n  \"verdict_line\": \"Do not enter.\",\n  \"token\": {\n    \"address\": \"ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe\",\n    \"name\": \"Anthropic - Backpack Securities\",\n    \"symbol\": \"ANT\"\n  },\n  \"components\": [\n    {\n      \"name\": \"Liquidity depth\",\n      \"points\": 25,\n      \"max\": 25\n    },\n    {\n      \"name\": \"Holder concentration\",\n      \"points\": 10,\n      \"max\": 20\n    },\n    {\n      \"name\": \"Authority safety\",\n      \"points\": 0,\n      \"max\": 20\n    },\n    {\n      \"name\": \"GT Score\",\n      \"points\": 11,\n      \"max\": 15\n    },\n    {\n      \"name\": \"Pool age\",\n      \"points\": 4,\n      \"max\": 10\n    },\n    {\n      \"name\": \"Volume & volatility\",\n      \"points\": 8,\n      \"max\": 10\n    }\n  ],\n  \"hard_fails\": [\n    \"Token-2022 permanent delegate 2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a can move or burn any holder's tokens without consent (chain-verified).\"\n  ],\n  \"risks\": [\n    \"Top-10 holders control 59.0% of supply (per CoinGecko (includes LP wallets where labeled)).\",\n    \"Both mint and freeze authority are active \\u2014 supply can be inflated and wallets frozen.\",\n    \"Token-2022 transfer-hook extension present with no hook program set \\u2014 the authority can arm arbitrary transfer logic later.\",\n    \"Token-2022 pausable config present \\u2014 the authority can pause all transfers.\"\n  ],\n  \"what_would_change\": \"This verdict flips only when every hard-FAIL condition clears: Token-2022 permanent delegate 2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a can move or burn any holder's tokens without consent (chain-verified).\",\n  \"evidence\": \"[27 source-tagged facts \\u2014 full payload in the live response]\",\n  \"memo_markdown\": \"[full memo \\u2014 see app/examples/]\"\n}"
+      }
+    ],
+    "isError": false
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "method": "tools/call",
+  "params": {
+    "name": "gate_check",
+    "arguments": {
+      "token_address": "UnknownAddr111111111111111111111111111111"
+    }
+  }
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 6,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"error\": \"No captured demo data for this address and live mode is off. Start the MCP server with COINGECKO_API_KEY set for live checks, or use one of the demo tokens in app/fixtures/.\"\n}"
+      }
+    ],
+    "isError": true
+  }
+}
+```
+
+## Request
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "bogus/method"
+}
+```
+## Response
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "error": {
+    "code": -32601,
+    "message": "method not found: bogus/method"
+  }
+}
+```

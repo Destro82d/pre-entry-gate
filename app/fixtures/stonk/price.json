@@ -1,0 +1,17 @@
+{
+  "data": {
+    "id": "8c17747b-3802-4be3-a4ba-0b035f3ca302",
+    "type": "simple_token_price",
+    "attributes": {
+      "token_prices": {
+        "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "0.063850222810242549203852419192559428706729214"
+      },
+      "market_cap_usd": {
+        "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "48425992.77424138"
+      },
+      "h24_volume_usd": {
+        "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "4530196.46385583"
+      }
+    }
+  }
+}

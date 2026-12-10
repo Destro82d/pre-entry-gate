@@ -1,7 +1,7 @@
 # Pre-Entry Gate — a prevention-first token risk agent
 
 **Live demo:** https://destro82d.github.io/pre-entry-gate/ (captured real data, no key needed) ·
-**Demo video:** [app/examples/demo.mp4](app/examples/demo.mp4) (84 seconds, captioned)
+**Demo video:** [app/examples/demo.mp4](app/examples/demo.mp4) (126 seconds, captioned — FAIL catches, wallet exposure, watchlist, MCP, audit proof)
 
 **Paste a Solana token address. Get a verdict first: PASS, CAUTION, or FAIL —
 then the evidence, with every figure traced to the CoinGecko field it came

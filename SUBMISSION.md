@@ -49,7 +49,7 @@ with misses) is in proofpack/PROOF_PACK.md.
 
 - Live demo (no key needed): https://destro82d.github.io/pre-entry-gate/
 - GitHub repo: https://github.com/Destro82d/pre-entry-gate
-- Demo video (84s): https://github.com/Destro82d/pre-entry-gate/blob/main/app/examples/demo.mp4
+- Demo video (126s): https://github.com/Destro82d/pre-entry-gate/blob/main/app/examples/demo.mp4
 - Superteam profile: https://superteam.fun/earn/t/destro82d
 
 ## What to click (submission walkthrough)

@@ -79,7 +79,7 @@ MCP-capable client can connect with a stdio server entry like:
     "pre-entry-gate": {
       "command": "python3",
       "args": ["-m", "app.mcp_server"],
-      "cwd": "/path/to/coingecko-agent",
+      "cwd": "/path/to/pre-entry-gate",
       "env": { "COINGECKO_API_KEY": "your-key-for-live-mode" }
     }
   }

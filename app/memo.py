@@ -171,6 +171,23 @@ def render(facts, ctx, result, wallet_facts=None, mode="live"):
     if wallet_facts:
         lines.append("## Wallet context (read-only)")
         lines.append("")
+        wby = {f.key: f for f in wallet_facts}
+        exposure = wby.get("wallet_exposure_usd")
+        if exposure is not None and exposure.raw:
+            unreal = wby.get("wallet_token_unrealized_pnl_usd")
+            pct = wby.get("wallet_exposure_pct")
+            pct_txt = f" ({pct.display} of the wallet)" if pct is not None and pct.raw is not None else ""
+            unreal_txt = (f" Unrealized PnL on this position: {unreal.display} — at risk with it."
+                          if unreal is not None and unreal.raw is not None else "")
+            if result["verdict"] == "FAIL":
+                lead = (f"**Your exposure if this FAILs: {exposure.display}{pct_txt}.** "
+                        "The gate says do not enter; this is the amount already at risk "
+                        "if the token goes to zero.")
+            else:
+                lead = (f"**Your exposure: {exposure.display}{pct_txt}** in this token — "
+                        "the full amount is gone if it goes to zero, whatever the verdict.")
+            lines.append(lead + unreal_txt)
+            lines.append("")
         lines.append("| Figure | Value | Source |")
         lines.append("|---|---|---|")
         for f in wallet_facts:
@@ -220,7 +237,11 @@ def run(address, wallet=None, fixtures=False):
         chain_client = LiveChainClient()
     facts, ctx = fetch_token(client, address, as_of=as_of, chain_client=chain_client)
     result = score(facts)
-    wallet_facts = fetch_wallet(client, wallet) if wallet else None
+    price_fact = next((f for f in facts if f.key == "price_usd"), None)
+    wallet_facts = (fetch_wallet(client, wallet, token_address=address,
+                                 token_price_usd=price_fact.raw if price_fact else None,
+                                 token_symbol=ctx.get("symbol"))
+                    if wallet else None)
     memo = render(facts, ctx, result, wallet_facts, mode=mode)
     sidecar = {
         "token_address": address,
@@ -242,6 +263,7 @@ def run(address, wallet=None, fixtures=False):
         "what_would_change": _what_would_change(result, facts),
         "components": [{"name": n, "points": p, "max": m} for n, p, m, _ in result["components"]],
         "facts": [f.to_dict() for f in facts],
+        "wallet_address": wallet,
         "wallet_facts": [f.to_dict() for f in wallet_facts] if wallet_facts else [],
         "comparables": ctx.get("comparables", []),
         "errors": ctx.get("errors", []),

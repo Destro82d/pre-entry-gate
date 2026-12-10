@@ -183,6 +183,53 @@ def expected_chain_facts(slug, manifest):
     return exp
 
 
+def expected_wallet_facts(slug, sidecar):
+    """Re-derive wallet figures from the shared wallet fixtures, audit-local."""
+    wallet = sidecar.get("wallet_address")
+    if not wallet or not sidecar.get("wallet_facts"):
+        return {}
+    shared = FIXTURES / "_shared"
+    manifest = json.loads((shared / "manifest.json").read_text())
+    by_ep = {e["endpoint"]: e["file"] for e in manifest["files"]
+             if e.get("endpoint") and e.get("status") == 200}
+    bal_ep = f"onchain/wallets/{wallet}/balances"
+    pnl_ep = f"onchain/wallets/{wallet}/pnl"
+    if bal_ep not in by_ep or pnl_ep not in by_ep:
+        return {}
+    bal = attrs(json.loads((shared / by_ep[bal_ep]).read_text()))
+    pnl = attrs(json.loads((shared / by_ep[pnl_ep]).read_text()))
+    token_addr = sidecar.get("token_address")
+    exp = {}
+    total = fnum(bal.get("total_value_usd"))
+    exp["wallet_total_value_usd"] = total
+    exp["wallet_holdings_count"] = bal.get("total_holdings")
+    exp["wallet_realized_pnl_usd"] = fnum(pnl.get("total_realized_pnl_usd"))
+    exp["wallet_unrealized_pnl_usd"] = fnum(pnl.get("total_unrealized_pnl_usd"))
+    entry = next((b for b in bal.get("balances") or []
+                  if b.get("address") == token_addr), None)
+    balance = fnum(entry.get("balance")) if entry else 0.0
+    exp["wallet_token_balance"] = balance
+    api_value = fnum(entry.get("value_usd")) if entry else None
+    if api_value is not None:
+        value = api_value
+    elif balance:
+        price = attrs(json.loads((FIXTURES / slug / "price.json").read_text()))
+        p = fnum((price.get("token_prices") or {}).get(token_addr))
+        value = balance * p if p else None
+    else:
+        value = None
+    exp["wallet_token_value_usd"] = value
+    exp["wallet_exposure_usd"] = value
+    exp["wallet_exposure_pct"] = (value / (total + value) * 100.0
+                                  if (total is not None and value is not None
+                                      and (total + value)) else None)
+    stats = next((t for t in pnl.get("token_stats") or []
+                  if t.get("address") == token_addr), None)
+    exp["wallet_token_realized_pnl_usd"] = fnum(stats.get("realized_pnl_usd")) if stats else None
+    exp["wallet_token_unrealized_pnl_usd"] = fnum(stats.get("unrealized_pnl_usd")) if stats else None
+    return exp
+
+
 def close(a, b):
     if a is None or b is None:
         return a is None and b is None
@@ -208,6 +255,24 @@ def audit(slug, memo_path):
             failures.append(f"{key}: memo raw {fact['raw']!r} != fixture value {exp[key]!r}")
         if fact["display"] not in memo_text:
             failures.append(f"{key}: display {fact['display']!r} not found in memo text")
+    wexp = expected_wallet_facts(slug, sidecar)
+    for fact in sidecar.get("wallet_facts", []):
+        key = fact["key"]
+        if key not in wexp:
+            failures.append(f"{key}: no independent wallet expectation (unknown fact key)")
+            continue
+        checked += 1
+        if not close(fact["raw"], wexp[key]):
+            failures.append(f"{key}: memo raw {fact['raw']!r} != fixture value {wexp[key]!r}")
+        if fact["display"] not in memo_text:
+            failures.append(f"{key}: display {fact['display']!r} not found in memo text")
+    if sidecar.get("wallet_facts"):
+        exp_f = next((f for f in sidecar["wallet_facts"]
+                      if f["key"] == "wallet_exposure_usd"), None)
+        if exp_f and exp_f["raw"]:
+            checked += 1
+            if exp_f["display"] not in memo_text:
+                failures.append("wallet exposure line missing from memo text")
     # Comparables trace to the shared megafilter fixture, with the same
     # screen the fetch layer applies, re-derived here independently:
     # under-7-days exclusion, dedupe by base token (largest pool kept),

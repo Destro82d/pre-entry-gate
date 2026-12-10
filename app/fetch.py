@@ -478,26 +478,88 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     return facts, ctx
 
 
-def fetch_wallet(client, wallet_address):
-    """Optional read-only wallet context. Returns facts (may be empty on error)."""
+def fetch_wallet(client, wallet_address, token_address=None, token_price_usd=None,
+                 token_symbol=None):
+    """Optional read-only wallet context. Returns facts (may be empty on error).
+
+    With token_address set, also reports the wallet's position in the gated
+    token: balance, value, realized/unrealized PnL on that token, and the
+    exposure line (the amount gone if the token goes to zero). When the API
+    returns no value_usd for a holding, the value is computed as
+    balance x token price and the source says so — never guessed.
+    """
     facts = []
     bal_ep = f"onchain/wallets/{wallet_address}/balances"
     pnl_ep = f"onchain/wallets/{wallet_address}/pnl"
+    total = None
+    token_entry = None
     try:
         bal = _attrs(client.get(bal_ep, {"networks": NETWORK}))
         total = _f(bal.get("total_value_usd"))
-        facts.append(Fact("wallet_total_value_usd", "Wallet total value", total, fmt_usd(total),
+        facts.append(Fact("wallet_total_value_usd", "Wallet total value (priced holdings)",
+                          total, fmt_usd(total),
                           f"{bal_ep}?networks={NETWORK} → data.attributes.total_value_usd"))
         facts.append(Fact("wallet_holdings_count", "Wallet holdings count", bal.get("total_holdings"),
                           "not reported" if bal.get("total_holdings") is None else str(bal.get("total_holdings")),
                           f"{bal_ep}?networks={NETWORK} → data.attributes.total_holdings"))
+        if token_address:
+            for entry in bal.get("balances") or []:
+                if entry.get("address") == token_address:
+                    token_entry = entry
+                    break
     except Exception as e:
         facts.append(Fact("wallet_error", "Wallet balances", None, "not reported", f"{bal_ep}: {e}"))
+    token_stats = None
     try:
         pnl = _attrs(client.get(pnl_ep, {"networks": NETWORK}))
         realized = _f(pnl.get("total_realized_pnl_usd"))
-        facts.append(Fact("wallet_realized_pnl_usd", "Wallet realized PnL", realized, fmt_usd(realized),
+        facts.append(Fact("wallet_realized_pnl_usd", "Wallet realized PnL (all tokens)",
+                          realized, fmt_usd(realized),
                           f"{pnl_ep}?networks={NETWORK} → data.attributes.total_realized_pnl_usd"))
+        unrealized = _f(pnl.get("total_unrealized_pnl_usd"))
+        facts.append(Fact("wallet_unrealized_pnl_usd", "Wallet unrealized PnL (all tokens)",
+                          unrealized, fmt_usd(unrealized),
+                          f"{pnl_ep}?networks={NETWORK} → data.attributes.total_unrealized_pnl_usd"))
+        if token_address:
+            for entry in pnl.get("token_stats") or []:
+                if entry.get("address") == token_address:
+                    token_stats = entry
+                    break
     except Exception as e:
         facts.append(Fact("wallet_pnl_error", "Wallet PnL", None, "not reported", f"{pnl_ep}: {e}"))
+    if token_address:
+        sym = token_symbol or "token"
+        balance = _f(token_entry.get("balance")) if token_entry else 0.0
+        facts.append(Fact(
+            "wallet_token_balance", f"Wallet balance of {sym}", balance,
+            f"{balance:,.2f} {sym}" if balance else f"0 {sym} (not held)",
+            f"{bal_ep}?networks={NETWORK} → data.attributes.balances[address={token_address}].balance"))
+        api_value = _f(token_entry.get("value_usd")) if token_entry else None
+        if api_value is not None:
+            value, value_source = api_value, (
+                f"{bal_ep}?networks={NETWORK} → data.attributes.balances[address={token_address}].value_usd")
+        elif balance and token_price_usd:
+            value = balance * token_price_usd
+            value_source = (f"computed: balances[address={token_address}].balance x "
+                            f"token price_usd (API value_usd not reported for this holding)")
+        else:
+            value, value_source = None, f"{bal_ep}?networks={NETWORK} → balances value_usd (not reported)"
+        facts.append(Fact("wallet_token_value_usd", f"Wallet position value in {sym}",
+                          value, fmt_usd(value), value_source))
+        facts.append(Fact("wallet_exposure_usd", f"Exposure if {sym} goes to zero",
+                          value, fmt_usd(value),
+                          "position value above — the full amount is at risk if the token fails"))
+        denom = (total + value) if (total is not None and value is not None) else None
+        pct = (value / denom * 100.0) if denom else None
+        facts.append(Fact("wallet_exposure_pct", "Exposure share of wallet",
+                          pct, fmt_pct(pct),
+                          "computed: position value / (priced wallet total + position value)"))
+        t_real = _f(token_stats.get("realized_pnl_usd")) if token_stats else None
+        facts.append(Fact("wallet_token_realized_pnl_usd", f"Realized PnL on {sym}",
+                          t_real, fmt_usd(t_real),
+                          f"{pnl_ep}?networks={NETWORK} → data.attributes.token_stats[address={token_address}].realized_pnl_usd"))
+        t_unreal = _f(token_stats.get("unrealized_pnl_usd")) if token_stats else None
+        facts.append(Fact("wallet_token_unrealized_pnl_usd", f"Unrealized PnL on {sym}",
+                          t_unreal, fmt_usd(t_unreal),
+                          f"{pnl_ep}?networks={NETWORK} → data.attributes.token_stats[address={token_address}].unrealized_pnl_usd"))
     return facts

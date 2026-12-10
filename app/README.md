@@ -65,9 +65,11 @@ entering a position:
 python3 -m app.mcp_server    # stdio transport, JSON-RPC 2.0
 ```
 
-Tools: `gate_check(token_address, wallet?)` returns the verdict, score,
-breakdown, source-tagged evidence, risks, hard-FAIL triggers, comparables and
-the full memo; `rubric()` returns the published scoring rubric. Any
+Four tools: `gate_check(token_address, wallet?)` (verdict, score, breakdown,
+source-tagged evidence, risks, hard-FAIL triggers, comparables, wallet
+exposure, full memo); `gate_scan_new_pools(limit?)` (batch verdict table over
+a cohort); `gate_explain_verdict(token_address)` (compact verdict + bands +
+flip triggers for agent reasoning); `rubric()` (the published rubric). Any
 MCP-capable client can connect with a stdio server entry like:
 
 ```json
@@ -83,9 +85,26 @@ MCP-capable client can connect with a stdio server entry like:
 }
 ```
 
-Without a key, `gate_check` serves the four captured demo tokens. A recorded
-initialize → tools/list → tools/call exchange lives in
-`app/examples/mcp_transcript.txt`.
+Without a key, the tools serve the captured demo tokens and cohort. A
+recorded initialize → tools/list → all four tools/call exchange (plus error
+cases) lives in `app/examples/mcp_transcript.txt`; regenerate with
+`python3 -m app.tools.mcp_transcript_test`.
+
+## Wallet exposure + watchlist
+
+With `--wallet`, the memo and UI add your position in the gated token:
+balance, position value, realized/unrealized PnL on that token, and the
+exposure line — the amount gone if the token goes to zero, as a share of
+your wallet. Demo: FUNNY's #2 holder has $21,045.37 (66.63% of the wallet)
+in a CAUTION token (`app/examples/funny_wallet.md`, audited: 58 figures).
+
+```bash
+python3 -m app.watch add <token_address> --label "my position"
+python3 -m app.watch check --fixtures --wallet <solana_wallet>   # verdict changes only
+python3 -m app.watch brief --fixtures --wallet <solana_wallet>   # daily brief markdown
+```
+
+Sample brief: `app/examples/watch_brief.md`.
 
 ## Run it live (your own CoinGecko key)
 
@@ -175,8 +194,9 @@ app/
   rubric.py     published scoring + hard-FAIL rules + verdict caps
   memo.py       verdict-first memo CLI (python3 -m app.memo)
   batch.py      batch scan over trending pools / fixtures (python3 -m app.batch)
+  watch.py      watchlist loop: add/check/brief (python3 -m app.watch)
   server.py     one-page web UI (python3 -m app.server)
-  mcp_server.py MCP stdio server for agents (python3 -m app.mcp_server)
+  mcp_server.py MCP stdio server, 4 tools (python3 -m app.mcp_server)
   audit.py      independent figure-traceability audit
   RUBRIC.md     the rubric, published
   fixtures/     captured real API responses + manifests

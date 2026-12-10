@@ -12,6 +12,26 @@ The product idea is one sentence: *prevention is better than cure*. Most token
 tools tell you what a token did. This agent tells you whether an agent trader
 should touch it at all — before money moves, not after.
 
+## Judge quickstart — 60 seconds, no key
+
+1. **Open the [live demo](https://destro82d.github.io/pre-entry-gate/)** and
+   click **WEIRDCAT**: a pool born the same day, verdict **FAIL 21/100** —
+   $2,279 liquidity, no safe exit. That is the rug shape, caught in one click.
+2. **Click FUNNY**: **CAUTION 60/100** with a real holder's wallet context —
+   *"Your exposure: $21,045.37 (66.63% of the wallet) in this token — the full
+   amount is gone if it goes to zero."* Unrealized PnL on the position:
+   $14,833.86, at risk with it.
+3. **Click ANT**: score 58 would be CAUTION, but the chain layer finds a
+   Token-2022 **permanent delegate** on Solana RPC — hard **FAIL**. CoinGecko's
+   index alone would have missed it.
+4. **Verify, don't trust:** `python3 -m app.audit funny app/examples/funny_wallet.md`
+   re-derives all 58 figures (wallet included) from the raw API responses.
+5. **Call it as an agent:** `python3 -m app.mcp_server` — four MCP tools
+   (`gate_check`, `gate_scan_new_pools`, `gate_explain_verdict`, `rubric`).
+   Recorded exchange: `app/examples/mcp_transcript.txt`.
+
+![Architecture](docs/architecture.svg)
+
 ## What it does
 
 1. **Fetch** — pulls price, liquidity, GT Score, mint/freeze authority, holder
@@ -68,10 +88,20 @@ entering a position:
 python3 -m app.mcp_server    # stdio transport, JSON-RPC 2.0
 ```
 
-Tools: `gate_check(token_address, wallet?)` returns the verdict, score,
-breakdown, source-tagged evidence, risks, hard-FAIL triggers, comparables and
-the full memo; `rubric()` returns the published scoring rubric. Any
-MCP-capable client can connect with a stdio server entry like:
+Four tools:
+
+- `gate_check(token_address, wallet?)` — verdict, score, breakdown,
+  source-tagged evidence, risks, hard-FAIL triggers, comparables, wallet
+  exposure context, and the full memo.
+- `gate_scan_new_pools(limit?)` — batch verdict table over a cohort
+  (captured trending cohort in fixture mode; current trending pools live):
+  counts plus per-token score, verdict and top risk.
+- `gate_explain_verdict(token_address)` — compact agent reasoning payload:
+  verdict, published bands, component points, hard FAILs, caps, top risks,
+  and exactly what evidence would change the verdict.
+- `rubric()` — the published scoring rubric and hard-FAIL rules.
+
+Any MCP-capable client can connect with a stdio server entry like:
 
 ```json
 {
@@ -86,9 +116,31 @@ MCP-capable client can connect with a stdio server entry like:
 }
 ```
 
-Without a key, `gate_check` serves the four captured demo tokens. A recorded
-initialize → tools/list → tools/call exchange lives in
-`app/examples/mcp_transcript.txt`.
+Without a key, the tools serve the captured demo tokens and cohort. A
+recorded initialize → tools/list → all four tools/call exchange (plus error
+cases) lives in `app/examples/mcp_transcript.txt`; regenerate it with
+`python3 -m app.tools.mcp_transcript_test`.
+
+## Wallet exposure + watchlist (the gate on a loop)
+
+With `--wallet`, the memo and UI add your position in the gated token:
+balance, position value, realized/unrealized PnL on that token, and the
+exposure line — the amount gone if the token goes to zero, as a share of
+your wallet. Demo: FUNNY's #2 holder has $21,045.37 (66.63% of the wallet)
+in a CAUTION token, with $14,833.86 of unrealized PnL at risk with it
+(`app/examples/funny_wallet.md`, audited: 58 figures).
+
+```bash
+python3 -m app.watch add <token_address> --label "my position"
+python3 -m app.watch check --fixtures --wallet <solana_wallet>   # verdict changes only
+python3 -m app.watch brief --fixtures --wallet <solana_wallet>   # daily brief markdown
+```
+
+`check` re-gates every watched token and reports only what changed since
+the last check; `brief` writes the daily table with top risks, exposure and
+an "act on these" list for FAILs. Schedule `check` daily and the gate
+watches positions while you sleep. Sample brief:
+`app/examples/watch_brief.md`.
 
 ## Run it live (your own CoinGecko key)
 
@@ -178,8 +230,9 @@ app/
   rubric.py     published scoring + hard-FAIL rules + verdict caps
   memo.py       verdict-first memo CLI (python3 -m app.memo)
   batch.py      batch scan over trending pools / fixtures (python3 -m app.batch)
+  watch.py      watchlist loop: add/check/brief (python3 -m app.watch)
   server.py     one-page web UI (python3 -m app.server)
-  mcp_server.py MCP stdio server for agents (python3 -m app.mcp_server)
+  mcp_server.py MCP stdio server, 4 tools (python3 -m app.mcp_server)
   audit.py      independent figure-traceability audit
   RUBRIC.md     the rubric, published
   fixtures/     captured real API responses + manifests
@@ -194,6 +247,8 @@ app/
 | ![FAIL](app/examples/screenshot_fail.png) | ![CAUTION](app/examples/screenshot_caution.png) |
 | **FAIL — permanent delegate (chain-verified)** | **PASS — Wrapped SOL** |
 | ![FAIL delegate](app/examples/screenshot_fail_delegate.png) | ![PASS](app/examples/screenshot_pass.png) |
+| **Wallet exposure — $21k at risk in a CAUTION token** | |
+| ![Wallet exposure](app/examples/screenshot_wallet_crop.png) | |
 
 ## Proof pack (measured, in progress)
 
@@ -224,8 +279,9 @@ before submission.
 Built 2026-12-10 for the CoinGecko × Superteam Long Tail hackathon (AI
 Agents track): data layer, published rubric, verdict-first memo, Solana RPC
 chain verification (authorities, Token-2022 extensions, holder cross-checks),
-exit-impact model with verdict cap, batch scan, web UI, MCP server, and an
-independent audit that re-derives all 47 figures per memo from raw API
-responses. All example memos pass the audit.
+exit-impact model with verdict cap, batch scan, watchlist loop, wallet
+exposure context, web UI, 4-tool MCP server, and an independent audit that
+re-derives every figure per memo (47 token figures; 58 with wallet context)
+from raw API responses. All example memos pass the audit.
 
 Data by CoinGecko API. This tool is a risk screen, not financial advice.

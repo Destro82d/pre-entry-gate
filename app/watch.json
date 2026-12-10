@@ -1,0 +1,29 @@
+{
+  "tokens": [
+    {
+      "address": "So11111111111111111111111111111111111111112",
+      "label": "Wrapped SOL",
+      "added_at": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+      "label": "FUNNY \u2014 demo wallet holds this",
+      "added_at": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "label": "STONK",
+      "added_at": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "address": "BoJ2Lp8deYSAy7FWCePwiaSduMjYeJsyN6t4aqZWpump",
+      "label": "WEIRDCAT",
+      "added_at": "2026-12-10T00:00:00+00:00"
+    },
+    {
+      "address": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+      "label": "ANT \u2014 permanent delegate catch",
+      "added_at": "2026-12-10T00:00:00+00:00"
+    }
+  ]
+}

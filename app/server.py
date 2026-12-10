@@ -151,9 +151,26 @@ def result_html(sidecar):
         parts.append(f"<div class='card'><h2>Comparables — screened Solana pools (good GT Score, by 24h volume)</h2>"
                      f"<table><tr><th>Pool</th><th>Liquidity</th><th>24h volume</th><th>24h change</th></tr>{crows}</table></div>")
     if sidecar.get("wallet_facts"):
+        wby = {f["key"]: f for f in sidecar["wallet_facts"]}
+        exposure = wby.get("wallet_exposure_usd")
+        banner = ""
+        if exposure and exposure.get("raw"):
+            pct = wby.get("wallet_exposure_pct") or {}
+            unreal = wby.get("wallet_token_unrealized_pnl_usd") or {}
+            pct_txt = f" ({esc(pct.get('display'))} of the wallet)" if pct.get("raw") is not None else ""
+            unreal_txt = (f" Unrealized PnL on this position: {esc(unreal.get('display'))} — at risk with it."
+                          if unreal.get("raw") is not None else "")
+            if v == "FAIL":
+                lead = (f"Your exposure if this FAILs: {esc(exposure['display'])}{pct_txt}. "
+                        "The gate says do not enter; this is the amount already at risk if the token goes to zero.")
+            else:
+                lead = (f"Your exposure: {esc(exposure['display'])}{pct_txt} in this token — "
+                        "the full amount is gone if it goes to zero, whatever the verdict.")
+            banner = (f"<div class='hardfail' style='border-color:var(--amber);background:rgba(245,158,11,.1)'>"
+                      f"<b>{lead}</b>{unreal_txt}</div>")
         wrows = "".join(f"<tr><td>{esc(f['label'])}</td><td>{esc(f['display'])}</td>"
                         f"<td class='src'>{esc(f['source'])}</td></tr>" for f in sidecar["wallet_facts"])
-        parts.append(f"<div class='card'><h2>Wallet context (read-only)</h2><table>{wrows}</table></div>")
+        parts.append(f"<div class='card'><h2>Wallet context (read-only)</h2>{banner}<table>{wrows}</table></div>")
     parts.append(f"<div class='card'><h2>What would change this verdict</h2><p>{esc(sidecar.get('what_would_change'))}</p></div>")
     parts.append(f"<div class='card'><details><summary><b>Published rubric</b> (also in RUBRIC.md)</summary>"
                  f"<pre>{esc(RUBRIC_TEXT)}</pre></details></div>")
@@ -180,9 +197,10 @@ class Handler(BaseHTTPRequestHandler):
             if slug not in DEMO_ADDR:
                 self._send(page(form_html(error=f"Unknown demo token: {slug}")), 404)
                 return
+            wallet = (parse_qs(u.query).get("wallet") or [""])[0].strip() or None
             try:
-                _memo, sidecar = run(DEMO_ADDR[slug], fixtures=True)
-                self._send(page(form_html(selected=slug, address=DEMO_ADDR[slug]) + result_html(sidecar)))
+                _memo, sidecar = run(DEMO_ADDR[slug], wallet=wallet, fixtures=True)
+                self._send(page(form_html(selected=slug, address=DEMO_ADDR[slug], wallet=wallet or "") + result_html(sidecar)))
             except CoinGeckoError as e:
                 self._send(page(form_html(selected=slug, error=str(e))), 502)
         elif u.path == "/api/demo":

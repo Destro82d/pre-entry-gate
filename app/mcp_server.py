@@ -9,8 +9,10 @@ Run (from the coingecko-agent/ folder):
 
 Transport: newline-delimited JSON-RPC 2.0 over stdio (MCP stdio transport).
 Tools:
-  gate_check(token_address, wallet?) -> verdict, score, evidence, risks
-  rubric()                           -> the published scoring rubric
+  gate_check(token_address, wallet?)  -> verdict, score, evidence, risks
+  gate_scan_new_pools(limit?)         -> batch verdict table over a cohort
+  gate_explain_verdict(token_address) -> compact verdict + bands + flip triggers
+  rubric()                            -> the published scoring rubric
 
 Data: fixture mode serves captured real CoinGecko responses for the four
 example tokens with no key; with COINGECKO_API_KEY set in the server
@@ -49,6 +51,42 @@ TOOLS = [
                 "wallet": {
                     "type": "string",
                     "description": "Optional Solana wallet address for read-only holdings/PnL context.",
+                },
+            },
+            "required": ["token_address"],
+        },
+    },
+    {
+        "name": "gate_scan_new_pools",
+        "description": ("Scan a cohort of Solana tokens through the gate and return a "
+                        "verdict table (token, score, PASS/CAUTION/FAIL, top risk) with "
+                        "counts. Use it to triage new/trending pools before deeper checks: "
+                        "most fresh pools FAIL, and the table shows why. Fixture mode scans "
+                        "the captured cohort; live mode (COINGECKO_API_KEY set) scans "
+                        "current trending pools."),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "limit": {
+                    "type": "integer",
+                    "description": "Max tokens to scan (default 20, fixture cohort may be smaller).",
+                },
+            },
+        },
+    },
+    {
+        "name": "gate_explain_verdict",
+        "description": ("Explain a gate verdict compactly for agent reasoning: the verdict "
+                        "and score, the published PASS/CAUTION/FAIL bands, component "
+                        "points, hard-FAIL triggers and caps, the top risks, and exactly "
+                        "what evidence would change the verdict. Lighter than gate_check "
+                        "(no full evidence table or memo)."),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "token_address": {
+                    "type": "string",
+                    "description": "Solana token (mint) address to explain.",
                 },
             },
             "required": ["token_address"],
@@ -100,9 +138,79 @@ def _tool_gate_check(args):
     return result, False
 
 
+def _run_gate(address, wallet=None):
+    """Run the gate in fixture or live mode; return sidecar or raise."""
+    if fixture_slug_for(address):
+        _memo, sidecar = run(address, wallet=wallet, fixtures=True)
+    elif os.environ.get("COINGECKO_API_KEY"):
+        _memo, sidecar = run(address, wallet=wallet, fixtures=False)
+    else:
+        raise CoinGeckoError(0, "No captured demo data for this address and live mode is off. "
+                                "Start the MCP server with COINGECKO_API_KEY set for live "
+                                "checks, or use one of the demo tokens in app/fixtures/.")
+    return sidecar
+
+
+def _tool_scan(args):
+    from .batch import fixture_addresses, render, scan, trending_addresses
+    from .client import LiveClient
+    limit = args.get("limit") or 20
+    try:
+        limit = max(1, min(int(limit), 50))
+    except (TypeError, ValueError):
+        return {"error": "limit must be an integer"}, True
+    if os.environ.get("COINGECKO_API_KEY"):
+        addresses = trending_addresses(LiveClient(), limit)
+        rows = scan(addresses, fixtures=False)
+        mode = "live trending pools"
+    else:
+        addresses = fixture_addresses(limit)
+        rows = scan(addresses, fixtures=True)
+        mode = "captured cohort (fixture mode, real data captured 2026-12-10)"
+    text, counts = render(rows, f"Gate scan — {mode}")
+    return {"mode": mode, "counts": counts, "rows": rows, "table_markdown": text}, False
+
+
+def _tool_explain(args):
+    address = (args.get("token_address") or "").strip()
+    if not address:
+        return {"error": "token_address is required"}, True
+    try:
+        sidecar = _run_gate(address)
+    except CoinGeckoError as e:
+        return {"error": str(e)}, True
+    return {
+        "token": {"address": address, "name": sidecar.get("name"),
+                  "symbol": sidecar.get("symbol")},
+        "verdict": sidecar["verdict"],
+        "score": sidecar["score"],
+        "verdict_line": sidecar["verdict_line"],
+        "bands": {"PASS": "score >= 70 and no hard FAIL and no cap",
+                  "CAUTION": "score 45-69, or PASS capped by exit impact / transfer fee",
+                  "FAIL": "score < 45 or any hard-FAIL rule triggered"},
+        "components": sidecar["components"],
+        "hard_fails": sidecar["hard_fails"],
+        "caps": sidecar.get("caps", []),
+        "top_risks": sidecar["risks"][:3],
+        "what_would_change": sidecar["what_would_change"],
+        "chain_status": sidecar.get("chain", {}).get("status"),
+        "mode": sidecar["mode"],
+        "as_of": sidecar["as_of"],
+        "note": "Full sourced evidence: call gate_check. Scoring rules: call rubric.",
+    }, False
+
+
 def _call_tool(name, args):
     if name == "gate_check":
         payload, is_error = _tool_gate_check(args or {})
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}],
+                "isError": is_error}
+    if name == "gate_scan_new_pools":
+        payload, is_error = _tool_scan(args or {})
+        return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}],
+                "isError": is_error}
+    if name == "gate_explain_verdict":
+        payload, is_error = _tool_explain(args or {})
         return {"content": [{"type": "text", "text": json.dumps(payload, indent=2)}],
                 "isError": is_error}
     if name == "rubric":

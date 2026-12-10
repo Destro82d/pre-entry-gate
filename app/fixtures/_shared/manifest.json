@@ -31,6 +31,25 @@
       },
       "status": 200,
       "captured_at_utc": "2026-12-10T05:43:05.454080+00:00"
+    },
+    {
+      "file": "wallet_demo_balances.json",
+      "endpoint": "onchain/wallets/4YsjqttH2XRzeniQviMLJHHcZaBiP1SxsnaJ88VxY4qj/balances",
+      "params": {
+        "networks": "solana"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:22:31.147546+00:00"
+    },
+    {
+      "file": "wallet_demo_pnl.json",
+      "endpoint": "onchain/wallets/4YsjqttH2XRzeniQviMLJHHcZaBiP1SxsnaJ88VxY4qj/pnl",
+      "params": {
+        "networks": "solana"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:22:31.147546+00:00"
     }
-  ]
+  ],
+  "demo_wallet_address": "4YsjqttH2XRzeniQviMLJHHcZaBiP1SxsnaJ88VxY4qj"
 }

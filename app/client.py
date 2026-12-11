@@ -97,7 +97,16 @@ class LiveClient:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 return json.loads(resp.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            raise CoinGeckoError(e.code, e.read().decode("utf-8", "replace"))
+            body = e.read().decode("utf-8", "replace")
+            if e.code in (401, 403):
+                body += (" — the API key was rejected. Live mode calls the "
+                         "CoinGecko Pro API (onchain endpoints need a paid "
+                         "Pro/Analyst key; free demo keys use a different "
+                         "host and will not work here). For the no-key demo, "
+                         "run with --fixtures instead.")
+            elif e.code == 429:
+                body += " — rate limit hit; wait a minute and try again."
+            raise CoinGeckoError(e.code, body)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
             raise CoinGeckoError(
                 0, f"could not reach the CoinGecko API ({type(e).__name__}) — "

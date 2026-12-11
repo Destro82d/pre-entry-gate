@@ -67,16 +67,17 @@ def _attrs(body):
 def pick_base_pool(pools_body, address):
     """Largest-reserve pool where the token is the base token."""
     best = None
-    for pool in (pools_body or {}).get("data", []) or []:
+    _pools = _d(pools_body).get("data")
+    for pool in _pools if isinstance(_pools, list) else []:
         if not isinstance(pool, dict):
             continue
         rel = pool.get("relationships") if isinstance(pool.get("relationships"), dict) else {}
         base = rel.get("base_token") if isinstance(rel.get("base_token"), dict) else {}
         data = base.get("data") if isinstance(base.get("data"), dict) else {}
-        bt = data.get("id") or ""
-        if not bt.endswith(address):
+        bt = data.get("id")
+        if not isinstance(bt, str) or not bt.endswith(address):
             continue
-        reserve = _f((pool.get("attributes") or {}).get("reserve_in_usd")) or 0.0
+        reserve = _f(_d(pool.get("attributes")).get("reserve_in_usd")) or 0.0
         if best is None or reserve > best[0]:
             best = (reserve, pool)
     return best[1] if best else None
@@ -359,16 +360,17 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     facts.append(Fact("top10_share_pct", "Top-10 holder share", top10, fmt_pct(top10),
                       f"{info_ep} → data.attributes.holders.distribution_percentage.top_10"))
 
-    holders_list = [h for h in (_attrs(holders_body).get("holders") or [])
-                    if isinstance(h, dict)]
-    non_lp = [h for h in holders_list if (h.get("label") or "").upper() != "LP"]
+    _raw_holders = _attrs(holders_body).get("holders")
+    holders_list = [h for h in _raw_holders if isinstance(h, dict)] \
+        if isinstance(_raw_holders, list) else []
+    non_lp = [h for h in holders_list if str(h.get("label") or "").upper() != "LP"]
     largest_non_lp = _f(non_lp[0].get("percentage")) if non_lp else None
     facts.append(Fact("largest_non_lp_holder_pct", "Largest non-LP holder share", largest_non_lp,
                       fmt_pct(largest_non_lp),
                       f"{holders_ep} → data.attributes.holders[0].percentage excluding label 'LP' "
                       f"({len(holders_list)} holders returned)"))
     lp_share = sum(_f(h.get("percentage")) or 0.0 for h in holders_list
-                   if (h.get("label") or "").upper() == "LP")
+                   if str(h.get("label") or "").upper() == "LP")
     facts.append(Fact("lp_holder_share_pct", "LP-labeled holder share (in top list)",
                       lp_share if holders_list else None,
                       fmt_pct(lp_share) if holders_list else "not reported",
@@ -384,7 +386,8 @@ def fetch_token(client, address, as_of=None, chain_client=None):
         pool_addr = pool_attrs.get("address")
         ohlcv_ep = f"onchain/networks/{NETWORK}/pools/{pool_addr}/ohlcv/day"
         ohlcv_body = get("ohlcv", ohlcv_ep, {"aggregate": "1", "limit": "30"})
-        ohlcv_rows = _attrs(ohlcv_body).get("ohlcv_list") or []
+        _ohlcv = _attrs(ohlcv_body).get("ohlcv_list")
+        ohlcv_rows = _ohlcv if isinstance(_ohlcv, list) else []
         ctx["ohlcv_endpoint"] = ohlcv_ep
     ctx["ohlcv_rows"] = ohlcv_rows
 
@@ -453,10 +456,11 @@ def fetch_token(client, address, as_of=None, chain_client=None):
               "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
               "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}
     best_by_base = {}
-    for p in (mega_body or {}).get("data", []) or []:
+    _mega = _d(mega_body).get("data")
+    for p in _mega if isinstance(_mega, list) else []:
         if not isinstance(p, dict):
             continue
-        a = p.get("attributes") or {}
+        a = _d(p.get("attributes"))
         created_raw = a.get("pool_created_at")
         if created_raw:
             try:
@@ -465,7 +469,9 @@ def fetch_token(client, address, as_of=None, chain_client=None):
                 continue
             if (as_of - created).total_seconds() < 7 * 86400:
                 continue
-        base_id = _d(_d(_d(p.get("relationships")).get("base_token")).get("data")).get("id") or ""
+        base_id = _d(_d(_d(p.get("relationships")).get("base_token")).get("data")).get("id")
+        if not isinstance(base_id, str):
+            base_id = ""
         base_token = base_id.split("_", 1)[1] if "_" in base_id else base_id
         if base_token in MAJORS and address not in MAJORS:
             continue

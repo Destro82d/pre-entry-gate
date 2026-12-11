@@ -1,0 +1,45 @@
+{
+  "cohort_file": "proofpack/cohort_2026-12-11.json",
+  "captured_at_utc": "2026-12-11T04:26:03.919439+00:00",
+  "selection_counts": {
+    "new_pools": 20,
+    "trending_pools": 10,
+    "total": 30
+  },
+  "verdict_counts": {
+    "FAIL": 18,
+    "ERROR": 3,
+    "PASS": 5,
+    "CAUTION": 4
+  },
+  "verification": {
+    "load_cohort_parse": "30/30 rows with address+verdict (>=25 required)",
+    "baseline_completeness": "27/27 PASS/CAUTION/FAIL rows carry non-null capture_liquidity_usd AND capture_price_usd",
+    "selftest": "PASS",
+    "frozen_fidelity": "cohort addresses/order/surfaces identical to frozen_selection.json; 27/27 non-ERROR baselines+verdicts match sidecar facts exactly"
+  },
+  "error_rows": [
+    {
+      "address": "8KhnRSVXtSpUSAkJatkQ1P4hMWWgcCjAp5kU5dwVVnqk",
+      "symbol": "\u25b3coin",
+      "surface": "new_pools",
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "diagnosis": "All CoinGecko calls returned 200; app/fetch.py _attrs (line 59) assumes data is a dict, but top_holders returned data as a list for this fresh token, crashing the memo instead of degrading to not-reported. Row kept per frozen-cohort rule; excluded from Dec 15 rates, listed by name. Product fix needed before submission (judge gating such a token would hit the same crash)."
+    },
+    {
+      "address": "FWukvekpeAQQL66fib1YnCDB9udFDer9rEsDeThXpump",
+      "symbol": "NFS",
+      "surface": "new_pools",
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "diagnosis": "All CoinGecko calls returned 200; app/fetch.py _attrs (line 59) assumes data is a dict, but top_holders returned data as a list for this fresh token, crashing the memo instead of degrading to not-reported. Row kept per frozen-cohort rule; excluded from Dec 15 rates, listed by name. Product fix needed before submission (judge gating such a token would hit the same crash)."
+    },
+    {
+      "address": "DKma7FLV63H92ur2fGssVZT2k3AVNebjdcoHfCkTpump",
+      "symbol": "SS",
+      "surface": "new_pools",
+      "error": "AttributeError: 'list' object has no attribute 'get'",
+      "diagnosis": "All CoinGecko calls returned 200; app/fetch.py _attrs (line 59) assumes data is a dict, but top_holders returned data as a list for this fresh token, crashing the memo instead of degrading to not-reported. Row kept per frozen-cohort rule; excluded from Dec 15 rates, listed by name. Product fix needed before submission (judge gating such a token would hit the same crash)."
+    }
+  ],
+  "next": "Outcomes scored Dec 15 by proofpack/score_cohort.py (COLLAPSED/DOWN HARD/SURVIVED/DATA GONE, definitions fixed in advance)."
+}

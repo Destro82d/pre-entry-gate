@@ -55,8 +55,13 @@ class Fact:
                 "display": self.display, "source": self.source}
 
 
+def _d(value):
+    """Dict-or-empty: API fields sometimes arrive as lists; never crash on shape."""
+    return value if isinstance(value, dict) else {}
+
+
 def _attrs(body):
-    return (body or {}).get("data", {}).get("attributes", {}) or {}
+    return _d(_d(_d(body).get("data")).get("attributes"))
 
 
 def pick_base_pool(pools_body, address):
@@ -163,12 +168,12 @@ def _chain_facts(chain, cg):
                       ", ".join(ext_names) if ext_names else "none",
                       f"{rpc} getAccountInfo → result.value.data.parsed.info.extensions[].extension"))
 
-    delegate = (ext.get("permanentDelegate") or {}).get("delegate")
+    delegate = _d(ext.get("permanentDelegate")).get("delegate")
     facts.append(Fact("chain_permanent_delegate", "Permanent delegate (Token-2022)",
                       delegate if delegate else "none",
                       delegate if delegate else "none",
                       f"{rpc} getAccountInfo → info.extensions[permanentDelegate].state.delegate"))
-    hook = ext.get("transferHook")
+    hook = _d(ext.get("transferHook")) or None
     if hook is None:
         hook_raw, hook_display = "absent", "no transfer hook extension"
     elif hook.get("programId"):
@@ -177,15 +182,15 @@ def _chain_facts(chain, cg):
         hook_raw, hook_display = "present-inert", "extension present, no hook program set (authority can arm it)"
     facts.append(Fact("chain_transfer_hook", "Transfer hook (Token-2022)", hook_raw, hook_display,
                       f"{rpc} getAccountInfo → info.extensions[transferHook].state.programId"))
-    fee_cfg = ext.get("transferFeeConfig") or {}
+    fee_cfg = _d(ext.get("transferFeeConfig"))
     fee_bps = None
-    newer = fee_cfg.get("newerTransferFee") or {}
+    newer = _d(fee_cfg.get("newerTransferFee"))
     if newer.get("transferFeeBasisPoints") is not None:
         fee_bps = int(newer["transferFeeBasisPoints"])
     facts.append(Fact("chain_transfer_fee_bps", "Transfer fee (Token-2022)", fee_bps,
                       "no transfer fee extension" if fee_bps is None else f"{fee_bps / 100:.2f}%",
                       f"{rpc} getAccountInfo → info.extensions[transferFeeConfig].state.newerTransferFee.transferFeeBasisPoints"))
-    default_state = (ext.get("defaultAccountState") or {}).get("accountState")
+    default_state = _d(ext.get("defaultAccountState")).get("accountState")
     facts.append(Fact("chain_default_account_state", "Default account state (Token-2022)",
                       default_state if default_state else "absent",
                       default_state if default_state else "no default-state extension",
@@ -269,7 +274,7 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     ctx["name"] = info.get("name") or token.get("name") or "unknown"
     ctx["symbol"] = info.get("symbol") or token.get("symbol") or "?"
 
-    price = _f((price_attrs.get("token_prices") or {}).get(address))
+    price = _f(_d(price_attrs.get("token_prices")).get(address))
     if price is None:
         price = _f(token.get("price_usd"))
         price_src = f"{token_ep} → data.attributes.price_usd"
@@ -306,11 +311,11 @@ def fetch_token(client, address, as_of=None, chain_client=None):
     facts.append(Fact("liquidity_usd", "Pool liquidity (reserve)", liquidity, fmt_usd(liquidity),
                       f"{pools_ep} → data[].attributes.reserve_in_usd (main pool)"))
 
-    vol24 = _f((pool_attrs.get("volume_usd") or {}).get("h24"))
+    vol24 = _f(_d(pool_attrs.get("volume_usd")).get("h24"))
     facts.append(Fact("volume_h24_usd", "Pool volume, 24h", vol24, fmt_usd(vol24),
                       f"{pools_ep} → data[].attributes.volume_usd.h24 (main pool)"))
 
-    pchg24 = _f((pool_attrs.get("price_change_percentage") or {}).get("h24"))
+    pchg24 = _f(_d(pool_attrs.get("price_change_percentage")).get("h24"))
     facts.append(Fact("price_change_h24_pct", "Price change, 24h", pchg24, fmt_pct(pchg24),
                       f"{pools_ep} → data[].attributes.price_change_percentage.h24 (main pool)"))
 
@@ -343,13 +348,13 @@ def fetch_token(client, address, as_of=None, chain_client=None):
         facts.append(Fact(key, label, val, "not reported" if val is None else str(val),
                           f"{info_ep} → data.attributes.{key} ('no' = renounced)"))
 
-    holders_info = info.get("holders") or {}
+    holders_info = _d(info.get("holders"))
     _hc = _f(holders_info.get("count"))
     hcount = int(_hc) if _hc is not None else None
     facts.append(Fact("holder_count", "Holder count", hcount,
                       "not reported" if hcount is None else f"{hcount:,}",
                       f"{info_ep} → data.attributes.holders.count"))
-    dist = holders_info.get("distribution_percentage") or {}
+    dist = _d(holders_info.get("distribution_percentage"))
     top10 = _f(dist.get("top_10"))
     facts.append(Fact("top10_share_pct", "Top-10 holder share", top10, fmt_pct(top10),
                       f"{info_ep} → data.attributes.holders.distribution_percentage.top_10"))
@@ -460,8 +465,7 @@ def fetch_token(client, address, as_of=None, chain_client=None):
                 continue
             if (as_of - created).total_seconds() < 7 * 86400:
                 continue
-        base_id = (((p.get("relationships") or {}).get("base_token") or {})
-                   .get("data") or {}).get("id") or ""
+        base_id = _d(_d(_d(p.get("relationships")).get("base_token")).get("data")).get("id") or ""
         base_token = base_id.split("_", 1)[1] if "_" in base_id else base_id
         if base_token in MAJORS and address not in MAJORS:
             continue
@@ -470,8 +474,8 @@ def fetch_token(client, address, as_of=None, chain_client=None):
             "address": a.get("address"),
             "base_token": base_token or None,
             "reserve_in_usd": _f(a.get("reserve_in_usd")),
-            "volume_h24_usd": _f((a.get("volume_usd") or {}).get("h24")),
-            "price_change_h24_pct": _f((a.get("price_change_percentage") or {}).get("h24")),
+            "volume_h24_usd": _f(_d(a.get("volume_usd")).get("h24")),
+            "price_change_h24_pct": _f(_d(a.get("price_change_percentage")).get("h24")),
         }
         key = base_token or comp["address"]
         prev = best_by_base.get(key)

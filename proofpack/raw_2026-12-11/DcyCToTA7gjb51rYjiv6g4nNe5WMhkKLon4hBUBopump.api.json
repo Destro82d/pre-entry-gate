@@ -1,0 +1,409 @@
+{
+  "address": "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+  "attempted_at_utc": "2026-12-11T04:27:31.112016+00:00",
+  "calls": [
+    {
+      "path": "onchain/simple/networks/solana/token_price/DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+      "params": {
+        "include_market_cap": "true",
+        "include_24hr_vol": "true"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "ef52eacb-cd27-4099-8eaa-0c471accff65",
+          "type": "simple_token_price",
+          "attributes": {
+            "token_prices": {
+              "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump": "0.00000166644116627068892146466440587483743695827408987906562415817692"
+            },
+            "market_cap_usd": {
+              "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump": null
+            },
+            "h24_volume_usd": {
+              "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump/info",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+          "type": "token",
+          "attributes": {
+            "address": "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+            "name": "The Perps Trader",
+            "symbol": "33kryptic",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/fam2zj7lbhj4d04k55jh8ycres8p",
+            "image": {
+              "thumb": "https://assets.geckoterminal.com/lh6zxt4owjvw1tix0q6w3ejh3ig5",
+              "small": "https://assets.geckoterminal.com/pfpj4up2mwof8e8lbvh98qv89dvz",
+              "large": "https://assets.geckoterminal.com/fam2zj7lbhj4d04k55jh8ycres8p"
+            },
+            "banner_image_url": null,
+            "coingecko_coin_id": null,
+            "websites": [
+              "https://x.com/Since_Crypto/status/2131020703055134803"
+            ],
+            "discord_url": null,
+            "farcaster_url": null,
+            "zora_url": null,
+            "telegram_handle": null,
+            "twitter_handle": "33krypticsol/status/2131243848601092567",
+            "description": "Deployed using https://j7tracker.io",
+            "gt_score": 21.818181818181817,
+            "gt_score_details": {
+              "pool": 28.571,
+              "transaction": 0.0,
+              "creation": 0.0,
+              "info": 60.0,
+              "holders": 31.25
+            },
+            "gt_verified": false,
+            "categories": [
+              "Pump Fun"
+            ],
+            "gt_category_ids": [
+              "pump-fun"
+            ],
+            "holders": {
+              "count": null,
+              "distribution_percentage": null,
+              "last_updated": "2026-12-11T04:27:27Z"
+            },
+            "mint_authority": "no",
+            "freeze_authority": "no",
+            "is_honeypot": "unknown",
+            "is_nsfw": false,
+            "developer_address": "Eo2e2mBzhN5RpXQxrpSJpftFc67xqCProTeaKBHa4BTM",
+            "developer_holding_percentage": "0.0",
+            "launchpad_details": {
+              "graduation_percentage": 4.0,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+      "params": {
+        "include": "top_pools"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+          "type": "token",
+          "attributes": {
+            "address": "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+            "name": "The Perps Trader",
+            "symbol": "33kryptic",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/fam2zj7lbhj4d04k55jh8ycres8p",
+            "coingecko_coin_id": null,
+            "total_supply": "999999999999999.0",
+            "normalized_total_supply": "999999999.999999",
+            "price_usd": "0.000001666441166",
+            "fdv_usd": "1666.4411662707",
+            "total_reserve_in_usd": null,
+            "volume_usd": {
+              "h24": null
+            },
+            "market_cap_usd": null,
+            "launchpad_details": {
+              "graduation_percentage": 4.0,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        },
+        "included": [
+          {
+            "id": "solana_Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.00000166644116627068892146466440587483743695827408987906562415817692",
+              "base_token_price_native_currency": "0.0000000300561826286643",
+              "quote_token_price_usd": "58.321524376355908425912420007200072019161004411",
+              "quote_token_price_native_currency": "1.0",
+              "base_token_price_quote_token": "0.00000003005618263",
+              "quote_token_price_base_token": "33271024.8787985",
+              "address": "Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V",
+              "name": "33kryptic / SOL",
+              "pool_created_at": "2026-12-11T04:25:10Z",
+              "token_price_usd": "0.00000166644116627068892146466440587483743695827408987906562415817692",
+              "fdv_usd": "1699.81419",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "-8.96",
+                "m15": "-8.96",
+                "m30": "-8.96",
+                "h1": "-8.96",
+                "h6": "-8.96",
+                "h24": "-8.96"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "m15": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "m30": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h1": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h6": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h24": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                }
+              },
+              "volume_usd": {
+                "m5": "3429.3327951505",
+                "m15": "3429.3327951505",
+                "m30": "3429.3327951505",
+                "h1": "3429.3327951505",
+                "h6": "3429.3327951505",
+                "h24": "3429.3327951505"
+              },
+              "reserve_in_usd": "1425.671"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_So11111111111111111111111111111111111111112",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump/top_holders",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+          "type": "top_holder",
+          "attributes": {
+            "last_updated_at": "2026-12-11T04:27:27.437Z",
+            "holders": []
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump/pools",
+      "params": {
+        "page": "1"
+      },
+      "status": 200,
+      "data": {
+        "data": [
+          {
+            "id": "solana_Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.00000169981419",
+              "base_token_price_native_currency": "0.0000000300561826286643",
+              "quote_token_price_usd": "58.321524376355908425912420007200072019161004411",
+              "quote_token_price_native_currency": "1.0",
+              "base_token_price_quote_token": "0.00000003005618263",
+              "quote_token_price_base_token": "33271024.8787985",
+              "address": "Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V",
+              "name": "33kryptic / SOL",
+              "pool_created_at": "2026-12-11T04:25:10Z",
+              "token_price_usd": "0.00000169981419",
+              "fdv_usd": "1699.81419",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "-7.14",
+                "m15": "-7.137",
+                "m30": "-7.137",
+                "h1": "-7.14",
+                "h6": "-7.14",
+                "h24": "-7.14"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "m15": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "m30": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h1": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h6": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                },
+                "h24": {
+                  "buys": 28,
+                  "sells": 42,
+                  "buyers": 27,
+                  "sellers": 28,
+                  "unique_traders": 29
+                }
+              },
+              "volume_usd": {
+                "m5": "3429.3327951505",
+                "m15": "3429.3327951505",
+                "m30": "3429.3327951505",
+                "h1": "3429.3327951505",
+                "h6": "3429.3327951505",
+                "h24": "3429.3327951505"
+              },
+              "reserve_in_usd": "1425.671"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_So11111111111111111111111111111111111111112",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/pools/Cmhk5mNPimLEDX2Z7nxjjbWC5axjLe4V78A1UeYk2g1V/ohlcv/day",
+      "params": {
+        "aggregate": "1",
+        "limit": "30"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "b4d44e56-5e4a-43d1-a614-764142523951",
+          "type": "ohlcv_request_response",
+          "attributes": {
+            "ohlcv_list": [
+              [
+                1796947200,
+                1.7737983500652218e-06,
+                3.6752271050265866e-06,
+                1.666441166270689e-06,
+                1.6998141904337787e-06,
+                3429.332795150521
+              ]
+            ]
+          }
+        },
+        "meta": {
+          "base": {
+            "name": "The Perps Trader",
+            "symbol": "33kryptic",
+            "coingecko_coin_id": null,
+            "address": "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump"
+          },
+          "quote": {
+            "name": "Wrapped SOL",
+            "symbol": "SOL",
+            "coingecko_coin_id": "wrapped-solana",
+            "address": "So11111111111111111111111111111111111111112"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,407 @@
+{
+  "address": "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+  "attempted_at_utc": "2026-12-11T04:27:19.098570+00:00",
+  "calls": [
+    {
+      "path": "onchain/simple/networks/solana/token_price/2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+      "params": {
+        "include_market_cap": "true",
+        "include_24hr_vol": "true"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "f2fdcc04-3ebf-456b-8d29-46f765e6a923",
+          "type": "simple_token_price",
+          "attributes": {
+            "token_prices": {
+              "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump": "0.00000333293240241026340218944008874107407488790439502374091025338123"
+            },
+            "market_cap_usd": {
+              "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump": null
+            },
+            "h24_volume_usd": {
+              "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump/info",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+          "type": "token",
+          "attributes": {
+            "address": "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+            "name": "trianglecoin",
+            "symbol": "triangle",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/w1ettfrffyocbdhh4wksftgmp3fa",
+            "image": {
+              "thumb": "https://assets.geckoterminal.com/agwwrylaezqmxtnvecgixcdu4rtb",
+              "small": "https://assets.geckoterminal.com/coqsd6geb34npbs5yq5hasrhys7p",
+              "large": "https://assets.geckoterminal.com/w1ettfrffyocbdhh4wksftgmp3fa"
+            },
+            "banner_image_url": null,
+            "coingecko_coin_id": null,
+            "websites": [],
+            "discord_url": null,
+            "farcaster_url": null,
+            "zora_url": null,
+            "telegram_handle": null,
+            "twitter_handle": "dv3333333/status/2131243731814645917",
+            "description": "Deployed using https://j7tracker.io",
+            "gt_score": 2.077922077922078,
+            "gt_score_details": {
+              "pool": 0.0,
+              "transaction": 0.0,
+              "creation": 0.0,
+              "info": 40.0,
+              "holders": 0.0
+            },
+            "gt_verified": false,
+            "categories": [
+              "Pump Fun"
+            ],
+            "gt_category_ids": [
+              "pump-fun"
+            ],
+            "holders": {
+              "count": null,
+              "distribution_percentage": null,
+              "last_updated": "2026-12-11T04:26:38Z"
+            },
+            "mint_authority": null,
+            "freeze_authority": null,
+            "is_honeypot": "unknown",
+            "is_nsfw": false,
+            "developer_address": "9UErxs8PNeirdhHM3Qvtuo54RurGeXxuQ3Un34Jm7P1D",
+            "developer_holding_percentage": "0.0",
+            "launchpad_details": {
+              "graduation_percentage": 6.21,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+      "params": {
+        "include": "top_pools"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+          "type": "token",
+          "attributes": {
+            "address": "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+            "name": "trianglecoin",
+            "symbol": "triangle",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/w1ettfrffyocbdhh4wksftgmp3fa",
+            "coingecko_coin_id": null,
+            "total_supply": "1000000000000000.0",
+            "normalized_total_supply": "1000000000.0",
+            "price_usd": "0.000003332932402",
+            "fdv_usd": "3332.9324024103",
+            "total_reserve_in_usd": null,
+            "volume_usd": {
+              "h24": null
+            },
+            "market_cap_usd": null,
+            "launchpad_details": {
+              "graduation_percentage": 6.21,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        },
+        "included": [
+          {
+            "id": "solana_BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.00000333293240241026340218944008874107407488790439502374091025338123",
+              "base_token_price_native_currency": "0.0000000528870349112743",
+              "quote_token_price_usd": "125.27662797980293388644488666275619212383725463595878516651284",
+              "quote_token_price_native_currency": "2.14803418325244",
+              "base_token_price_quote_token": "0.00000002462113281",
+              "quote_token_price_base_token": "40615515.4444956",
+              "address": "BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav",
+              "name": "triangle / NVDAx",
+              "pool_created_at": "2026-12-11T04:25:16Z",
+              "token_price_usd": "0.00000333293240241026340218944008874107407488790439502374091025338123",
+              "fdv_usd": "3084.452496",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "-20.17",
+                "m15": "-20.17",
+                "m30": "-20.17",
+                "h1": "-20.17",
+                "h6": "-20.17",
+                "h24": "-20.17"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "m15": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "m30": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h1": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h6": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h24": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                }
+              },
+              "volume_usd": {
+                "m5": "2037.6126225055",
+                "m15": "2037.6126225055",
+                "m30": "2037.6126225055",
+                "h1": "2037.6126225055",
+                "h6": "2037.6126225055",
+                "h24": "2037.6126225055"
+              },
+              "reserve_in_usd": "2453.1431"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump/top_holders",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+          "type": "top_holder",
+          "attributes": {
+            "last_updated_at": "2026-12-11T04:26:38.974Z",
+            "holders": []
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump/pools",
+      "params": {
+        "page": "1"
+      },
+      "status": 200,
+      "data": {
+        "data": [
+          {
+            "id": "solana_BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.000003084452496",
+              "base_token_price_native_currency": "0.0000000528870349112743",
+              "quote_token_price_usd": "125.27662797980293388644488666275619212383725463595878516651284",
+              "quote_token_price_native_currency": "2.14803418325244",
+              "base_token_price_quote_token": "0.00000002462113281",
+              "quote_token_price_base_token": "40615515.4444956",
+              "address": "BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav",
+              "name": "triangle / NVDAx",
+              "pool_created_at": "2026-12-11T04:25:16Z",
+              "token_price_usd": "0.000003084452496",
+              "fdv_usd": "3084.452496",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "-26.13",
+                "m15": "-26.126",
+                "m30": "-26.126",
+                "h1": "-26.13",
+                "h6": "-26.13",
+                "h24": "-26.13"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "m15": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "m30": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h1": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h6": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                },
+                "h24": {
+                  "buys": 18,
+                  "sells": 18,
+                  "buyers": 16,
+                  "sellers": 15,
+                  "unique_traders": 17
+                }
+              },
+              "volume_usd": {
+                "m5": "2037.6126225055",
+                "m15": "2037.6126225055",
+                "m30": "2037.6126225055",
+                "h1": "2037.6126225055",
+                "h6": "2037.6126225055",
+                "h24": "2037.6126225055"
+              },
+              "reserve_in_usd": "2453.1431"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/pools/BPs7NXQVPEFHiLY6wPEWUi44kRbVvrd6AB2GaS9j2Zav/ohlcv/day",
+      "params": {
+        "aggregate": "1",
+        "limit": "30"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "006ae582-96e9-419a-a325-8c9d09ea83c7",
+          "type": "ohlcv_request_response",
+          "attributes": {
+            "ohlcv_list": [
+              [
+                1796947200,
+                3.4531500314711857e-06,
+                4.454105244455885e-06,
+                3.0844524957710715e-06,
+                3.179894960536767e-06,
+                2037.6126225054718
+              ]
+            ]
+          }
+        },
+        "meta": {
+          "base": {
+            "name": "trianglecoin",
+            "symbol": "triangle",
+            "coingecko_coin_id": null,
+            "address": "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump"
+          },
+          "quote": {
+            "name": "NVIDIA xStock",
+            "symbol": "NVDAx",
+            "coingecko_coin_id": "nvidia-xstock",
+            "address": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+          }
+        }
+      }
+    }
+  ]
+}

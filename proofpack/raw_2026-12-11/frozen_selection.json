@@ -1,0 +1,183 @@
+{
+  "frozen_at_utc": "2026-12-11T04:26:03.919439+00:00",
+  "selection_rule": "Base-token addresses in API returned order from Solana new_pools (up to 20) then trending_pools (up to 10), deduped across both surfaces with first occurrence winning and the surface recorded; if one surface yielded fewer unique tokens, the shortfall was filled from the other surface in order, and the frozen list was never changed after selection.",
+  "counts": {
+    "new_pools": 20,
+    "trending_pools": 10,
+    "total": 30
+  },
+  "pages_fetched": [
+    {
+      "surface": "new_pools",
+      "page": "1",
+      "status": 200
+    },
+    {
+      "surface": "new_pools",
+      "page": "2",
+      "status": 200
+    },
+    {
+      "surface": "trending_pools",
+      "page": "1",
+      "status": 200
+    },
+    {
+      "surface": "trending_pools",
+      "page": "2",
+      "status": 200
+    }
+  ],
+  "tokens": [
+    {
+      "address": "3fHqnFMSjyG4uv1VKm7GcbJJUte9WXkAK3bcR9rxpump",
+      "surface": "new_pools",
+      "listing_pool_name": "kittylick / SOL"
+    },
+    {
+      "address": "8KhnRSVXtSpUSAkJatkQ1P4hMWWgcCjAp5kU5dwVVnqk",
+      "surface": "new_pools",
+      "listing_pool_name": "\u25b3coin / FRONTIER"
+    },
+    {
+      "address": "6KTqr36e1y1QpGA7VdXHcdW6waBj6SeDEWu29YFshYV7",
+      "surface": "new_pools",
+      "listing_pool_name": "dolkangi / SOL"
+    },
+    {
+      "address": "FWukvekpeAQQL66fib1YnCDB9udFDer9rEsDeThXpump",
+      "surface": "new_pools",
+      "listing_pool_name": "NFS / SOL"
+    },
+    {
+      "address": "DKma7FLV63H92ur2fGssVZT2k3AVNebjdcoHfCkTpump",
+      "surface": "new_pools",
+      "listing_pool_name": "SS / SOL"
+    },
+    {
+      "address": "Hd6aoR5diF5rNxZhEaPhRu7tYaTX4Bzw4ke9ox3Xpump",
+      "surface": "new_pools",
+      "listing_pool_name": "LaMisery / SOL"
+    },
+    {
+      "address": "GsqDmErec2u3CQo6HQ9scZEY5G1ymkxwi4vZuoXzpump",
+      "surface": "new_pools",
+      "listing_pool_name": "TOMB / SOL"
+    },
+    {
+      "address": "4MjXvdx4X2fi7oAcyhTj1PZuxx53mwZtJLByJ1uxpump",
+      "surface": "new_pools",
+      "listing_pool_name": "PETEHEGSETH / SOL"
+    },
+    {
+      "address": "2s2sCWyaRMJuYVdHG8WxRAUeykER13gHXzkKpazfpump",
+      "surface": "new_pools",
+      "listing_pool_name": "triangle / NVDAx"
+    },
+    {
+      "address": "DcyCToTA7gjb51rYjiv6g4nNe5WMhkKLon4hBUBopump",
+      "surface": "new_pools",
+      "listing_pool_name": "33kryptic / SOL"
+    },
+    {
+      "address": "4VBov8vQosBNfZzyj6yhtA9qb1sieZdTeCUDyJd8pump",
+      "surface": "new_pools",
+      "listing_pool_name": "$RAT / SOL"
+    },
+    {
+      "address": "7oM2uKsNrf6AdWVZ4W4YMkD9nUnGeeymbWdRevLV8GZY",
+      "surface": "new_pools",
+      "listing_pool_name": "nori / LIT"
+    },
+    {
+      "address": "6ShMzekczDFNNvx6KrCCcCvt2UD5LGkKjLLBNSZspump",
+      "surface": "new_pools",
+      "listing_pool_name": "$Cat / SOL"
+    },
+    {
+      "address": "8tEbKARQpS8wLaGXCKbSMVeeBKNQgKqD1RYoY8fppump",
+      "surface": "new_pools",
+      "listing_pool_name": "Cats2027 / SOL"
+    },
+    {
+      "address": "FoQZd694GfcMqKUQM4QBm6iXP4Qy4Ewq3u6wpspTpump",
+      "surface": "new_pools",
+      "listing_pool_name": "DOOYET / SOL"
+    },
+    {
+      "address": "6seNnojZ1SVE2fs9M1ydRaPxBLn9LKzLMJEXMnzgpump",
+      "surface": "new_pools",
+      "listing_pool_name": "VITQOR / SOL"
+    },
+    {
+      "address": "rc5bNaAX3ZNqNk1V1uVm4LZqUXgjm4fCwEE5z7Kpump",
+      "surface": "new_pools",
+      "listing_pool_name": "GETPAID / SOL"
+    },
+    {
+      "address": "4qzzjLVJad5JMqbs54wherAv3QAmztpZk5WKQRzXpump",
+      "surface": "new_pools",
+      "listing_pool_name": "source / SOL"
+    },
+    {
+      "address": "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+      "surface": "new_pools",
+      "listing_pool_name": "nori / ACT"
+    },
+    {
+      "address": "B1nkTSwB8hMJqsKoipEJUjyuBKgtntDmtg5iaYStpump",
+      "surface": "new_pools",
+      "listing_pool_name": "$TRADER / SOL"
+    },
+    {
+      "address": "7jHGjfwer6d7eMjvPuHJdxpRxsQk7TDZ7BxVyHEFpump",
+      "surface": "trending_pools",
+      "listing_pool_name": "TWO / SOL"
+    },
+    {
+      "address": "A5uLjxNRJEJeR7gUGYGJJePXkFC6Wijq7neJnh3s5AaL",
+      "surface": "trending_pools",
+      "listing_pool_name": "QEPE / WBTC"
+    },
+    {
+      "address": "A3H3i6NApqJhuW17dXV6jdfKcJPmrRdz9dyAufWBXqnD",
+      "surface": "trending_pools",
+      "listing_pool_name": "bob / SOL"
+    },
+    {
+      "address": "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump",
+      "surface": "trending_pools",
+      "listing_pool_name": "PINO / SOL"
+    },
+    {
+      "address": "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM",
+      "surface": "trending_pools",
+      "listing_pool_name": "CLAUDIA / SOL"
+    },
+    {
+      "address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump",
+      "surface": "trending_pools",
+      "listing_pool_name": "FUNNY / SOL"
+    },
+    {
+      "address": "NV2RYH954cTJ3ckFUpvfqaQXU4ARqqDH3562nFSpump",
+      "surface": "trending_pools",
+      "listing_pool_name": "Punch / SOL"
+    },
+    {
+      "address": "6SjiDj8z9BrMdUCiYAYbJ4pqGM2ofpgWpKd8fuTG1qu8",
+      "surface": "trending_pools",
+      "listing_pool_name": "Poppy / SOL"
+    },
+    {
+      "address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "surface": "trending_pools",
+      "listing_pool_name": "STONK / SOL"
+    },
+    {
+      "address": "4r4ohWwRwi4hnb69BbKuE3yH7P63RtVCywA6CrARpump",
+      "surface": "trending_pools",
+      "listing_pool_name": "SHRINCS / WBTC"
+    }
+  ]
+}

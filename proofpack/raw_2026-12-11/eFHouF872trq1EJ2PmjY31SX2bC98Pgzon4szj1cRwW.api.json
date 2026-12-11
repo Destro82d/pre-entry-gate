@@ -1,0 +1,409 @@
+{
+  "address": "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+  "attempted_at_utc": "2026-12-11T04:29:27.974860+00:00",
+  "calls": [
+    {
+      "path": "onchain/simple/networks/solana/token_price/eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+      "params": {
+        "include_market_cap": "true",
+        "include_24hr_vol": "true"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "65ddc4d4-df49-4264-b259-62df54dffd93",
+          "type": "simple_token_price",
+          "attributes": {
+            "token_prices": {
+              "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW": "0.00000318463655095625412389983507575657583822703246407379903942144946"
+            },
+            "market_cap_usd": {
+              "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW": null
+            },
+            "h24_volume_usd": {
+              "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW/info",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+          "type": "token",
+          "attributes": {
+            "address": "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+            "name": "nori",
+            "symbol": "nori",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/qz6t8an7afh0f8xiaxmkpck6e0de",
+            "image": {
+              "thumb": "https://assets.geckoterminal.com/3d889ue97s5npdg7kkv295kl7chg",
+              "small": "https://assets.geckoterminal.com/h38zla93v2zdihhecnceka4kwnr7",
+              "large": "https://assets.geckoterminal.com/qz6t8an7afh0f8xiaxmkpck6e0de"
+            },
+            "banner_image_url": null,
+            "coingecko_coin_id": null,
+            "websites": [
+              "https://www.norionchain.world"
+            ],
+            "discord_url": null,
+            "farcaster_url": null,
+            "zora_url": null,
+            "telegram_handle": null,
+            "twitter_handle": "nori_the_otter",
+            "description": "Nori is an autonomous AI entity built entirely around the on-chain world. Its purpose is to explore crypto, discover new ecosystems, understand protocols and develop its own interests through independent exploration.",
+            "gt_score": 35.064935064935064,
+            "gt_score_details": {
+              "pool": 14.286,
+              "transaction": 0.0,
+              "creation": 0.0,
+              "info": 60.0,
+              "holders": 62.5
+            },
+            "gt_verified": false,
+            "categories": [
+              "Pump Fun"
+            ],
+            "gt_category_ids": [
+              "pump-fun"
+            ],
+            "holders": {
+              "count": null,
+              "distribution_percentage": null,
+              "last_updated": "2026-12-11T04:28:12Z"
+            },
+            "mint_authority": null,
+            "freeze_authority": null,
+            "is_honeypot": "unknown",
+            "is_nsfw": false,
+            "developer_address": "Fzx3arF7vy8EhMVBossXCu7PYhrSpcXdp5V13M6EbhLE",
+            "developer_holding_percentage": "0.0",
+            "launchpad_details": {
+              "graduation_percentage": 0.0,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+      "params": {
+        "include": "top_pools"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+          "type": "token",
+          "attributes": {
+            "address": "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+            "name": "nori",
+            "symbol": "nori",
+            "decimals": 6,
+            "image_url": "https://assets.geckoterminal.com/qz6t8an7afh0f8xiaxmkpck6e0de",
+            "coingecko_coin_id": null,
+            "total_supply": "1000000000000000.0",
+            "normalized_total_supply": "1000000000.0",
+            "price_usd": "0.000003184636551",
+            "fdv_usd": "3184.6365509563",
+            "total_reserve_in_usd": null,
+            "volume_usd": {
+              "h24": null
+            },
+            "market_cap_usd": null,
+            "launchpad_details": {
+              "graduation_percentage": 0.0,
+              "completed": false,
+              "completed_at": null,
+              "migrated_destination_pool_address": null
+            }
+          },
+          "relationships": {
+            "top_pools": {
+              "data": [
+                {
+                  "id": "solana_BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW",
+                  "type": "pool"
+                }
+              ]
+            }
+          }
+        },
+        "included": [
+          {
+            "id": "solana_BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.00000318463655095625412389983507575657583822703246407379903942144946",
+              "base_token_price_native_currency": "0.0000000546108192191827",
+              "quote_token_price_usd": "0.012129927418823612632560908875938664518046897817563883933618169",
+              "quote_token_price_native_currency": "0.000206967739457966",
+              "base_token_price_quote_token": "0.000263861505",
+              "quote_token_price_base_token": "3789.8669607444",
+              "address": "BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW",
+              "name": "nori / ACT",
+              "pool_created_at": "2026-12-11T04:24:55Z",
+              "token_price_usd": "0.00000318463655095625412389983507575657583822703246407379903942144946",
+              "fdv_usd": "3184.636551",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "0.05",
+                "m15": "0.05",
+                "m30": "0.05",
+                "h1": "0.05",
+                "h6": "0.05",
+                "h24": "0.05"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "m15": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "m30": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h1": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h24": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                }
+              },
+              "volume_usd": {
+                "m5": "0.1365598977",
+                "m15": "0.1365598977",
+                "m30": "0.1365598977",
+                "h1": "0.1365598977",
+                "h6": "0.1365598977",
+                "h24": "0.1365598977"
+              },
+              "reserve_in_usd": "2526.0093"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW/top_holders",
+      "params": {},
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "solana_eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+          "type": "top_holder",
+          "attributes": {
+            "last_updated_at": "2026-12-11T04:28:12.387Z",
+            "holders": []
+          }
+        }
+      }
+    },
+    {
+      "path": "onchain/networks/solana/tokens/eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW/pools",
+      "params": {
+        "page": "1"
+      },
+      "status": 200,
+      "data": {
+        "data": [
+          {
+            "id": "solana_BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW",
+            "type": "pool",
+            "attributes": {
+              "base_token_price_usd": "0.000003184636551",
+              "base_token_price_native_currency": "0.0000000546108192191827",
+              "quote_token_price_usd": "0.012129927418823612632560908875938664518046897817563883933618169",
+              "quote_token_price_native_currency": "0.000206967739457966",
+              "base_token_price_quote_token": "0.000263861505",
+              "quote_token_price_base_token": "3789.8669607444",
+              "address": "BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW",
+              "name": "nori / ACT",
+              "pool_created_at": "2026-12-11T04:24:55Z",
+              "token_price_usd": "0.000003184636551",
+              "fdv_usd": "3184.636551",
+              "market_cap_usd": null,
+              "price_change_percentage": {
+                "m5": "0.05",
+                "m15": "0.048",
+                "m30": "0.048",
+                "h1": "0.05",
+                "h6": "0.05",
+                "h24": "0.05"
+              },
+              "transactions": {
+                "m5": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "m15": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "m30": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h1": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h6": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                },
+                "h24": {
+                  "buys": 1,
+                  "sells": 1,
+                  "buyers": 1,
+                  "sellers": 1,
+                  "unique_traders": 1
+                }
+              },
+              "volume_usd": {
+                "m5": "0.1365598977",
+                "m15": "0.1365598977",
+                "m30": "0.1365598977",
+                "h1": "0.1365598977",
+                "h6": "0.1365598977",
+                "h24": "0.1365598977"
+              },
+              "reserve_in_usd": "2526.0093"
+            },
+            "relationships": {
+              "base_token": {
+                "data": {
+                  "id": "solana_eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW",
+                  "type": "token"
+                }
+              },
+              "quote_token": {
+                "data": {
+                  "id": "solana_GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+                  "type": "token"
+                }
+              },
+              "dex": {
+                "data": {
+                  "id": "pump-fun",
+                  "type": "dex"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "onchain/networks/solana/pools/BjR21q8wRdhLyrWSRrXmCnVtprqNLJvMYrjm2e8T9nqW/ohlcv/day",
+      "params": {
+        "aggregate": "1",
+        "limit": "30"
+      },
+      "status": 200,
+      "data": {
+        "data": {
+          "id": "67898f65-7d2b-4f15-9b44-3f5c7dcd8bd0",
+          "type": "ohlcv_request_response",
+          "attributes": {
+            "ohlcv_list": [
+              [
+                1796947200,
+                3.1830985637886275e-06,
+                3.184636550956254e-06,
+                3.1830985637886275e-06,
+                3.184636550956254e-06,
+                0.13655989769972388
+              ]
+            ]
+          }
+        },
+        "meta": {
+          "base": {
+            "name": "nori",
+            "symbol": "nori",
+            "coingecko_coin_id": null,
+            "address": "eFHouF872trq1EJ2PmjY31SX2bC98Pgzon4szj1cRwW"
+          },
+          "quote": {
+            "name": "Act I : The AI Prophecy",
+            "symbol": "ACT",
+            "coingecko_coin_id": "act-i-the-ai-prophecy",
+            "address": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump"
+          }
+        }
+      }
+    }
+  ]
+}

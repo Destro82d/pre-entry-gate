@@ -1,0 +1,27 @@
+{
+  "So11111111111111111111111111111111111111112": {
+    "verdict": "PASS",
+    "score": 92,
+    "checked_at": "2026-12-10T06:53:45.351358+00:00"
+  },
+  "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump": {
+    "verdict": "CAUTION",
+    "score": 60,
+    "checked_at": "2026-12-10T06:53:45.360570+00:00"
+  },
+  "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": {
+    "verdict": "PASS",
+    "score": 89,
+    "checked_at": "2026-12-10T06:53:45.364981+00:00"
+  },
+  "BoJ2Lp8deYSAy7FWCePwiaSduMjYeJsyN6t4aqZWpump": {
+    "verdict": "FAIL",
+    "score": 21,
+    "checked_at": "2026-12-10T06:53:45.368614+00:00"
+  },
+  "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": {
+    "verdict": "FAIL",
+    "score": 58,
+    "checked_at": "2026-12-10T06:53:45.371726+00:00"
+  }
+}

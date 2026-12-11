@@ -1,0 +1,78 @@
+{
+  "token_address": "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+  "network": "solana",
+  "files": [
+    {
+      "file": "price.json",
+      "endpoint": "onchain/simple/networks/solana/token_price/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "params": {
+        "include_market_cap": "true",
+        "include_24hr_vol": "true"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:48.127782+00:00"
+    },
+    {
+      "file": "info.json",
+      "endpoint": "onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/info",
+      "params": {},
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:48.734449+00:00"
+    },
+    {
+      "file": "token.json",
+      "endpoint": "onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx",
+      "params": {
+        "include": "top_pools"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:49.523448+00:00"
+    },
+    {
+      "file": "holders.json",
+      "endpoint": "onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/top_holders",
+      "params": {},
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:50.344995+00:00"
+    },
+    {
+      "file": "pools.json",
+      "endpoint": "onchain/networks/solana/tokens/6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx/pools",
+      "params": {
+        "page": "1"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:51.485937+00:00"
+    },
+    {
+      "file": "ohlcv.json",
+      "endpoint": "onchain/networks/solana/pools/AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg/ohlcv/day",
+      "params": {
+        "aggregate": "1",
+        "limit": "30"
+      },
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:52.344484+00:00"
+    },
+    {
+      "file": "chain_account.json",
+      "rpc_method": "getAccountInfo",
+      "status": 200,
+      "captured_at_utc": "2026-12-10T06:01:52.880289+00:00"
+    },
+    {
+      "file": "chain_largest.json",
+      "rpc_method": "getTokenLargestAccounts",
+      "status": "error",
+      "error": "getTokenLargestAccounts: unavailable after 3 attempts (HTTPError: HTTP Error 429: Too Many Requests)",
+      "captured_at_utc": "2026-12-10T06:02:09.967835+00:00"
+    },
+    {
+      "file": "chain_accounts.json",
+      "rpc_method": "getProgramAccounts",
+      "status": "error",
+      "error": "getProgramAccounts: response exceeds 8388608 byte scan cap; holder scan too large for the public endpoint",
+      "captured_at_utc": "2026-12-10T06:02:15.820258+00:00"
+    }
+  ]
+}

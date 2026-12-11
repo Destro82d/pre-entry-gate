@@ -1,0 +1,51 @@
+{
+  "jsonrpc": "2.0",
+  "result": {
+    "context": {
+      "apiVersion": "4.5.0-rc.1",
+      "slot": 479691576
+    },
+    "value": {
+      "data": {
+        "parsed": {
+          "info": {
+            "decimals": 6,
+            "extensions": [
+              {
+                "extension": "metadataPointer",
+                "state": {
+                  "authority": null,
+                  "metadataAddress": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump"
+                }
+              },
+              {
+                "extension": "tokenMetadata",
+                "state": {
+                  "additionalMetadata": [],
+                  "mint": "CV8u678L71xAv21rGRjnaxvXkHsXvsb99w8z1NCNpump",
+                  "name": "Hearing Rumors",
+                  "symbol": "RUMORS",
+                  "updateAuthority": null,
+                  "uri": "https://j7m.io/metadata/dea37f653a7247cb.json"
+                }
+              }
+            ],
+            "freezeAuthority": null,
+            "isInitialized": true,
+            "mintAuthority": null,
+            "supply": "970998998266388"
+          },
+          "type": "mint"
+        },
+        "program": "spl-token-2022",
+        "space": 383
+      },
+      "executable": false,
+      "lamports": 2595880,
+      "owner": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "rentEpoch": 18446744073709551615,
+      "space": 383
+    }
+  },
+  "id": 1
+}

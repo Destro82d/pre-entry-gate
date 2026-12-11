@@ -1,0 +1,194 @@
+# MCP transcript — pre-entry-gate (stdio, fixture mode, real captured data)
+# Requests and responses are verbatim JSON-RPC; long bodies are truncated
+
+>>> {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "transcript-test", "version": "1.0"}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 1,
+ "result": {
+  "protocolVersion": "2024-11-05",
+  "capabilities": {
+   "tools": {}
+  },
+  "serverInfo": {
+   "name": "pre-entry-gate",
+   "version": "1.0.0"
+  }
+ }
+}
+
+>>> {"jsonrpc": "2.0", "method": "notifications/initialized"}
+<<< (notification, no response)
+>>> {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 2,
+ "result": {
+  "tools": [
+   {
+    "name": "gate_check",
+    "description": "Run the prevention-first pre-entry gate on a Solana token. Returns a PASS / CAUTION / FAIL verdict with a 0-100 score, the score breakdown, an evidence table where every figure names its CoinGecko source field, named risks, hard-FAIL triggers, screened comparables, and what would change the verdict. Call this BEFORE entering any position in the token. Missing data scores 0 and is named as a risk; no figure is ever invented.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "token_address": {
+       "type": "string",
+       "description": "Solana token (mint) address to check."
+      },
+      "wallet": {
+       "type": "string",
+       "description": "Optional Solana wallet address for read-only holdings/PnL context."
+      }
+     },
+     "required": [
+      "token_address"
+     ]
+    }
+   },
+   {
+    "name": "gate_scan_new_pools",
+    "description": "Scan a cohort of Solana tokens through the gate and return a verdict table (token, score, PASS/CAUTION/FAIL, top risk) with counts. Use it to triage new/trending pools before deeper checks: most fresh pools FAIL, and the table shows why. Fixture mode scans the captured cohort; live mode (COINGECKO_API_KEY set) scans current trending pools.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "limit": {
+       "type": "integer",
+       "description": "Max tokens to scan (default 20, fixture cohort may be smaller)."
+      }
+     }
+    }
+   },
+   {
+    "name": "gate_explain_verdict",
+    "description": "Explain a gate verdict compactly for agent reasoning: the verdict and score, the published PASS/CAUTION/FAIL bands, component points, hard-FAIL triggers and caps, the top risks, and exactly what evidence would change the verdict. Lighter than gate_check (no full evidence table or memo).",
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "token_address": {
+       "type": "string",
+       "description": "Solana token (mint) address to explain."
+      }
+     },
+     "required": [
+      "token_address"
+     ]
+    }
+   },
+   {
+    "name": "rubric",
+    "description": "Return the published 100-point scoring rubric and hard-FAIL rules the gate applies, so an agent can reason about a verdict before or after calling gate_check.",
+    "inputSchema": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  ]
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "gate_check", "arguments": {"token_address": "GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump", "wallet": "4YsjqttH2XRzeniQviMLJHHcZaBiP1SxsnaJ88VxY4qj"}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 3,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"verdict\": \"CAUTION\",\n  \"score\": 60,\n  \"verdict_line\": \"Enter only with eyes open on the named risks.\",\n  \"token\": {\n    \"address\": \"GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump\",\n    \"name\": \"Funny Money\",\n    \"symbol\": \"FUNNY\"\n  },\n  \"as_of\": \"2026-12-10T06:03:04.858579+00:00\",\n  \"mode\": \"fixtures (funny, captured 2026-12-10T06:03:04.858579+00:00)\",\n  \"components\": [\n    {\n      \"name\": \"Liquidity depth\",\n      \"points\": 8,\n      \"max\": 25\n    },\n    {\n      \"name\": \"Holder concentration\",\n      \"points\": 16,\n      \"max\": 20\n    },\n    {\n      \"name\": \"Authority safety\",\n      \"points\": 20,\n      \"max\": 20\n    },\n    {\n      \"name\": \"GT Score\",\n      \"points\": 7,\n      \"max\": 15\n    },\n    {\n      \"name\": \"Pool age\",\n      \"points\": 4,\n      \"max\": 10\n    },\n    {\n      \"name\": \"Volume & volatility\",\n      \"points\": 5,\n      \"max\": 10\n    }\n  ],\n  \"hard_fails\": [],\n  \"risks\": [\n    \"Liquidity under $50k \\u2014 slippage and exit risk are high.\",\n    \"Widest daily range 151.8% \\u2014 violent intraday swings.\"\n  ],\n  \"evidence\": [\n    {\n      \"key\": \"price_usd\",\n      \"label\": \"Price (USD)\",\n      \"raw\": 0.0003923985275387119,\n      \"display\": \"$0.0003924\",\n      \"source\": \"onch\n... [truncated, 30936 chars total]"
+   }
+  ],
+  "isError": false
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "gate_scan_new_pools", "arguments": {"limit": 5}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 4,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"mode\": \"captured cohort (fixture mode, real data captured 2026-12-10)\",\n  \"counts\": {\n    \"PASS\": 2,\n    \"CAUTION\": 2,\n    \"FAIL\": 1,\n    \"ERROR\": 0\n  },\n  \"rows\": [\n    {\n      \"token\": \"Anthropic - Backpack Securities (ANT)\",\n      \"address\": \"ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe\",\n      \"score\": 58,\n      \"verdict\": \"FAIL\",\n      \"top_risk\": \"Token-2022 permanent delegate 2cVYpagTt7ZGc3mmTXBa7fAznUtx5DUu6aCq8uVDaf4a can move or burn any holder's tokens without consent (chain-verified).\",\n      \"chain_status\": \"partial\"\n    },\n    {\n      \"token\": \"Claudia (CLAUDIA)\",\n      \"address\": \"2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM\",\n      \"score\": 86,\n      \"verdict\": \"PASS\",\n      \"top_risk\": \"Widest daily range 132.9% \\u2014 violent intraday swings.\",\n      \"chain_status\": \"partial\"\n    },\n    {\n      \"token\": \"Funny Money (FUNNY)\",\n      \"address\": \"GVzhPxhxLNBvV7jQJBBa5RvzGexxm6PxcE2NGohLpump\",\n      \"score\": 60,\n      \"verdict\": \"CAUTION\",\n      \"top_risk\": \"Liquidity under $50k \\u2014 slippage and exit risk are high.\",\n      \"chain_status\": \"ok\"\n    },\n    {\n      \"token\": \"Lean Directory (LDR)\",\n      \"address\": \"63SErNtBMa4oM2P2QFFu62YTzuNQCtxwBufH5rLHpump\",\n \n... [truncated, 2669 chars total]"
+   }
+  ],
+  "isError": false
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 5, "method": "tools/call", "params": {"name": "gate_explain_verdict", "arguments": {"token_address": "BoJ2Lp8deYSAy7FWCePwiaSduMjYeJsyN6t4aqZWpump"}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 5,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"token\": {\n    \"address\": \"BoJ2Lp8deYSAy7FWCePwiaSduMjYeJsyN6t4aqZWpump\",\n    \"name\": \"Weird Cat\",\n    \"symbol\": \"WEIRDCAT\"\n  },\n  \"verdict\": \"FAIL\",\n  \"score\": 21,\n  \"verdict_line\": \"Do not enter.\",\n  \"bands\": {\n    \"PASS\": \"score >= 70 and no hard FAIL and no cap\",\n    \"CAUTION\": \"score 45-69, or PASS capped by exit impact / transfer fee\",\n    \"FAIL\": \"score < 45 or any hard-FAIL rule triggered\"\n  },\n  \"components\": [\n    {\n      \"name\": \"Liquidity depth\",\n      \"points\": 0,\n      \"max\": 25\n    },\n    {\n      \"name\": \"Holder concentration\",\n      \"points\": 0,\n      \"max\": 20\n    },\n    {\n      \"name\": \"Authority safety\",\n      \"points\": 20,\n      \"max\": 20\n    },\n    {\n      \"name\": \"GT Score\",\n      \"points\": 0,\n      \"max\": 15\n    },\n    {\n      \"name\": \"Pool age\",\n      \"points\": 0,\n      \"max\": 10\n    },\n    {\n      \"name\": \"Volume & volatility\",\n      \"points\": 1,\n      \"max\": 10\n    }\n  ],\n  \"hard_fails\": [\n    \"Liquidity $2,279 is under the $2,500 floor \\u2014 no safe exit.\",\n    \"Largest on-chain account holds 50.2% and no labeled holder data clears it \\u2014 single-wallet dump risk (chain-verified).\",\n    \"Pool under 1 day old with liquidity under $10k \\u2014 classic\n... [truncated, 2222 chars total]"
+   }
+  ],
+  "isError": false
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "rubric", "arguments": {}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 6,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "Scoring (100 points, published in RUBRIC.md):\n- Liquidity depth (25): main-pool reserve >= $1M = 25, >= $250k = 20, >= $50k = 14, >= $10k = 8, >= $2.5k = 3.\n- Holder concentration (20): largest non-LP holder <= 5% = 20, <= 10% = 16, <= 20% = 10, <= 35% = 5. Missing data = 0.\n- Authority safety (20): mint and freeze both renounced = 20, one active = 8, both active = 0. Authorities are chain-verified via Solana RPC getAccountInfo; the CoinGecko index is used only when the chain check is unavailable, and any disagreement is named with the chain winning.\n- GT Score (15): >= 80 = 15, >= 60 = 11, >= 40 = 7, >= 20 = 3.\n- Pool age (10): >= 180d = 10, >= 90d = 8, >= 30d = 6, >= 7d = 4, >= 1d = 2.\n- Volume & volatility (10): 24h volume/liquidity >= 1x = 5, >= 0.3x = 4, >= 0.1x = 3, >= 0.02x = 1; widest daily range <= 10% = 5, <= 25% = 3, <= 50% = 1.\nVerdict: >= 70 PASS, 45-69 CAUTION, < 45 FAIL.\nHard FAIL (overrides score): liquidity < $2,500; mint authority active + liquidity < $50k; largest non-LP holder > 50% (or, with no labeled holder data, largest on-chain account > 50%); pool < 1 day old + liquidity < $10k; GT Score < 20 + liquidity < $10k; Token-2022 permanent delegate set or transfe\n... [truncated, 1579 chars total]"
+   }
+  ],
+  "isError": false
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 7, "method": "tools/call", "params": {"name": "gate_check", "arguments": {}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 7,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"error\": \"token address is required \\u2014 paste a Solana address (base58, 32-44 characters).\"\n}"
+   }
+  ],
+  "isError": true
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 8, "method": "tools/call", "params": {"name": "gate_explain_verdict", "arguments": {"token_address": "11111111111111111111111111111111"}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 8,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "{\n  \"error\": \"No captured demo data for this address and live mode is off. Start the MCP server with COINGECKO_API_KEY set for live checks, or use one of the demo tokens in app/fixtures/.\"\n}"
+   }
+  ],
+  "isError": true
+ }
+}
+
+>>> {"jsonrpc": "2.0", "id": 9, "method": "tools/call", "params": {"name": "no_such_tool", "arguments": {}}}
+<<< {
+ "jsonrpc": "2.0",
+ "id": 9,
+ "result": {
+  "content": [
+   {
+    "type": "text",
+    "text": "unknown tool: no_such_tool"
+   }
+  ],
+  "isError": true
+ }
+}
+
+# RESULT: PASS — tools: gate_check, gate_scan_new_pools, gate_explain_verdict, rubric

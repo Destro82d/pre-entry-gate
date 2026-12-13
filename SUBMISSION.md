@@ -17,14 +17,13 @@ independent audit program that proves the memo invented nothing.
 
 ## Description (paste into the submission form)
 
-Every other gate in this track tells you a token looks risky. Pre-Entry Gate
-is the one that shows its work like an auditor: the verdict comes first, the
-scoring rules are published before the evidence, every number is traced to
-the exact CoinGecko field behind it, missing data counts against the token
-instead of being hidden, and a separate audit program re-derives every figure
-from the raw API responses to prove the memo didn't invent anything. It is
-the gate another agent can call mid-decision — and the only one whose FAIL
-you can verify line by line.
+Most gates tell you a token looks risky. Pre-Entry Gate shows its work like
+an auditor: the verdict comes first, the scoring rules are published before
+the evidence, every number is traced to the exact CoinGecko field behind it,
+missing data counts against the token instead of being hidden, and a
+separate audit program re-derives every figure from the raw API responses to
+prove the memo didn't invent anything. It is the gate another agent can call
+mid-decision — and its FAIL you can verify line by line.
 
 How it works: CoinGecko API data (price, liquidity, GT Score, holder
 concentration, OHLCV, megafilter comparables, wallet balances/PnL) feeds a

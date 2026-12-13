@@ -1,7 +1,7 @@
 # Pre-Entry Gate — a prevention-first token risk agent
 
 **Live demo:** https://destro82d.github.io/pre-entry-gate/ (captured real data, no key needed) ·
-**Demo video:** [app/examples/demo.mp4](app/examples/demo.mp4) (126 seconds, captioned — FAIL catches, wallet exposure, watchlist, MCP, audit proof)
+**Demo video:** https://x.com/destroop673/status/2131983454812447222 (126 seconds, captioned — FAIL catches, wallet exposure, watchlist, MCP, audit proof; also in-repo at [app/examples/demo.mp4](app/examples/demo.mp4))
 
 **Paste a Solana token address. Get a verdict first: PASS, CAUTION, or FAIL —
 then the evidence, with every figure traced to the CoinGecko field it came
@@ -145,8 +145,8 @@ watches positions while you sleep. Sample brief:
 ## Run it live (your own CoinGecko key)
 
 ```bash
-cp .env.example .env   # then put your key in .env
-export COINGECKO_API_KEY=...   # or export it directly
+cp .env.example .env   # template only; the code reads the env var below
+export COINGECKO_API_KEY=...   # paste your own key here
 python3 -m app.memo <token_address>
 python3 -m app.memo <token_address> --wallet <solana_wallet>   # optional read-only wallet context
 python3 -m app.memo <token_address> --out memo.md              # also writes memo.facts.json

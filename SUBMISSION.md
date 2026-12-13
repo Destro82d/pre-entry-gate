@@ -49,7 +49,7 @@ with misses) is in proofpack/PROOF_PACK.md.
 
 - Live demo (no key needed): https://destro82d.github.io/pre-entry-gate/
 - GitHub repo: https://github.com/Destro82d/pre-entry-gate
-- Demo video (126s): https://github.com/Destro82d/pre-entry-gate/blob/main/app/examples/demo.mp4
+- Demo video (126s, on X): https://x.com/destroop673/status/2131983454812447222
 - Superteam profile: https://superteam.fun/earn/t/destro82d
 
 ## What to click (submission walkthrough)
@@ -70,7 +70,7 @@ with misses) is in proofpack/PROOF_PACK.md.
 
 - [ ] Repo public, README renders, architecture diagram shows
 - [ ] Live demo loads; WEIRDCAT FAIL, FUNNY wallet exposure, watchlist card visible
-- [ ] Video plays, under 3 minutes
+- [ ] Video plays logged-out, under 3 minutes, hosted on YouTube/Loom/X (listing requirement re-read 2026-12-13; GitHub blob link alone does not meet it — replace the Links video URL with the uploaded link before submitting)
 - [ ] `python3 -m app.audit funny app/examples/funny_wallet.md` → AUDIT PASS
 - [ ] No API key anywhere in the repo (grep clean)
 - [ ] proofpack/PROOF_PACK.md present and linked from README

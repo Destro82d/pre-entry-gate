@@ -258,14 +258,25 @@ app/
 | **Wallet exposure — $21k at risk in a CAUTION token** | |
 | ![Wallet exposure](app/examples/screenshot_wallet_crop.png) | |
 
-## Proof pack (measured, in progress)
+## Proof pack (measured Dec 11 → Dec 15)
 
-A 30-token cohort of fresh Solana pools is captured and gated on 2026-12-11;
-outcomes (collapsed / down hard / survived) are scored against the gate's
-verdicts on 2026-12-15 and published with the full table — misses included.
-Methodology: verdicts are frozen at capture time; outcome labels use
-liquidity and price change only. Results land in `proofpack/PROOF_PACK.md`
-before submission.
+**[Full proof pack: proofpack/PROOF_PACK.md](proofpack/PROOF_PACK.md)** —
+a 30-token cohort of fresh Solana pools gated on 2026-12-11 (verdicts frozen
+at capture), outcomes re-fetched and scored on 2026-12-15 with definitions
+fixed in advance (COLLAPSED = liquidity down >80% or pool gone; DOWN HARD =
+price down ≥70%; SURVIVED = neither; DATA GONE = re-fetch failed, excluded
+from rates). Full 30-token table published, misses and false alarms named.
+
+- **PASS survival rate: 5/5 (100%)** — no PASS collapsed or fell hard (0 misses).
+- **CAUTION split: 3 of 4 collapsed/fell hard, 1 survived.**
+- **FAIL catch rate: 5/21 (24%)** — 16 FAILs survived by these definitions,
+  mostly thin-liquidity pools that sat frozen; a FAIL meant "no safe exit /
+  disqualifying risk at capture", not "collapses within four days".
+- **DATA GONE: 0.**
+
+Honest caveat: 30 tokens over four days is a small, short sample with wide
+error bars — measured evidence, not a guarantee or a track record. Cohort,
+raw captures and scorer are in `proofpack/` so every number can be re-derived.
 
 ## Honest limitations
 

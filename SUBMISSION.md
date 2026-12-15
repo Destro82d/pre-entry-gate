@@ -41,13 +41,38 @@ cohorts, watchlist briefs, and a 4-tool MCP server (gate_check,
 gate_scan_new_pools, gate_explain_verdict, rubric) so other agents call the
 gate before entering. Python 3 standard library only; fixture mode runs the
 full pipeline with no key on real captured data. A measured proof pack
-(30-token cohort gated 2026-12-11, outcomes scored 2026-12-15, full table
-with misses) is in proofpack/PROOF_PACK.md.
+(30-token cohort gated 2026-12-11 with verdicts frozen, outcomes scored
+2026-12-15 under definitions fixed in advance, full table published) is in
+proofpack/PROOF_PACK.md: PASS survival 5/5 (100%, 0 misses), CAUTION 3 of 4
+collapsed/fell hard, FAIL catch rate 5/21 (24% — 16 FAILs survived, mostly
+frozen thin-liquidity pools; FAIL meant no safe exit, not collapse within
+four days), DATA GONE 0. Honest caveat: 30 tokens over four days is a small,
+short sample — measured evidence, not a guarantee.
+
+## Short answers (paste if the form asks)
+
+How is CoinGecko used? CoinGecko is the core data source: token price,
+market cap and 24h volume; GT Score, mint/freeze authority and holder
+distribution from Token Info; top holders for concentration; pool list for
+main-pool liquidity, volume and age; daily OHLCV for volatility; megafilter
+for comparables; wallet balances/PnL for optional exposure context. Every
+figure in the memo names the exact CoinGecko field behind it, and missing
+data (e.g. null holder data on new tokens) is scored against the token,
+never hidden.
+
+How is Solana used? Solana is the chain under analysis end to end, read
+directly via public JSON-RPC (no key): getAccountInfo verifies mint/freeze
+authorities and decodes Token-2022 extensions (permanent delegate, transfer
+hook, transfer fee, frozen default state); holder shares are cross-checked
+on-chain. Chain values outrank the index and any disagreement is printed in
+the memo — this caught a live permanent delegate the index alone scored
+CAUTION. Read-only; no funds move, no signing requested.
 
 ## Links
 
 - Live demo (no key needed): https://destro82d.github.io/pre-entry-gate/
 - GitHub repo: https://github.com/Destro82d/pre-entry-gate
+- Proof pack: https://github.com/Destro82d/pre-entry-gate/blob/main/proofpack/PROOF_PACK.md (PASS 5/5 survived, CAUTION 3/4 fell hard, FAIL catch 5/21 (24%), 0 misses, 0 DATA GONE; small 4-day sample)
 - Demo video (126s, on X): https://x.com/destroop673/status/2131983454812447222
 - Superteam profile: https://superteam.fun/earn/t/destro82d
 
@@ -56,8 +81,7 @@ with misses) is in proofpack/PROOF_PACK.md.
 1. Open the listing: https://superteam.fun/earn/listing/long-tail-ai-agents-with-coingecko-data/
 2. Click **Submit** (AI Agents track). Confirm the credit prompt shows 3 → 2.
 3. Title: paste the project title above.
-4. Description: paste the description above (proof-pack line included once
-   proofpack/PROOF_PACK.md exists; if it does not, delete that sentence).
+4. Description: paste the description above (proof-pack numbers included).
 5. Demo link: the live demo URL above. Repo link: the GitHub URL above.
    Video link: the demo video URL above.
 6. Screenshots: upload app/examples/screenshot_fail.png,
@@ -72,4 +96,4 @@ with misses) is in proofpack/PROOF_PACK.md.
 - [ ] Video plays logged-out, under 3 minutes, hosted on YouTube/Loom/X (listing requirement re-read 2026-12-13; GitHub blob link alone does not meet it — replace the Links video URL with the uploaded link before submitting)
 - [ ] `python3 -m app.audit funny app/examples/funny_wallet.md` → AUDIT PASS
 - [ ] No API key anywhere in the repo (grep clean)
-- [ ] proofpack/PROOF_PACK.md present and linked from README
+- [x] proofpack/PROOF_PACK.md present and linked from README (scored Dec 15: PASS 5/5, CAUTION 3/4 fell hard, FAIL 5/21, 0 misses, 0 DATA GONE)
